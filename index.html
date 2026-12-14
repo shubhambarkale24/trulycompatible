@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Truly Compatible? – test your compatibility from your chat</title>
+<meta name="claude:search" content="Truly Compatible? is a mobile web app that reads a chat export file in the browser and shows Spotify-Wrapped-style stats for two people, a locked deep personality and compatibility report, and fun awards for group chats. Dark purple design with pink and orange accents, sample chats to try, and story-sized share cards.">
+<meta name="description" content="Upload your chat export and get fun stats, personality profiles and a compatibility score. 100% private: your chat never leaves your phone.">
+<meta name="theme-color" content="#160d26">
+<meta property="og:title" content="Are you truly compatible? Your chat knows.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23ff4f8b'/%3E%3Cpath d='M9 12h22v13H18l-6 5v-5H9z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#160d26;--bg2:#21133a;--card:#2a1a48;--card2:#33215a;--line:#46317a;--txt:#f6f0ff;--mut:#bfb0dd;--a:#ff4f8b;--b:#ffb547;--c:#6ee7f0;--ok:#7ef0a6;--r:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#3b1d5e 0,transparent 60%),radial-gradient(900px 500px at -10% 30%,#2a1450 0,transparent 60%),var(--bg);color:var(--txt);line-height:1.5;min-height:100vh}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px 60px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 8px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.3px;text-decoration:none}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-style:normal;font-size:18px}
+.pill{font-size:12px;padding:6px 10px;border-radius:99px;background:rgba(126,240,166,.12);color:var(--ok);border:1px solid rgba(126,240,166,.3);white-space:nowrap}
+h1{font-size:clamp(34px,9vw,46px);line-height:1.05;letter-spacing:-1px;margin:26px 0 12px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:22px;letter-spacing:-.3px;margin-bottom:6px}
+h3{font-size:17px;margin-bottom:4px}
+p.lead{color:var(--mut);font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:17px;padding:15px 22px;border-radius:16px;background:linear-gradient(135deg,var(--a),#ff7a59);color:#fff;text-decoration:none;box-shadow:0 10px 30px -10px rgba(255,79,139,.7);width:100%}
+.btn.sec{background:var(--card2);box-shadow:none;border:1px solid var(--line);font-size:15px;padding:12px 16px}
+.btn.wa{background:linear-gradient(135deg,#25d366,#128c7e);box-shadow:0 10px 30px -12px rgba(37,211,102,.7)}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:14px 0;position:relative;overflow:hidden}
+.card.glow{border-color:rgba(255,79,139,.55);box-shadow:0 0 0 1px rgba(255,79,139,.2),0 20px 50px -25px rgba(255,79,139,.6)}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--b);font-weight:800;margin-bottom:6px}
+.mut{color:var(--mut)}
+.small{font-size:13px}
+.big{font-size:44px;font-weight:900;letter-spacing:-1.5px;line-height:1.05}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat b{display:block;font-size:26px;letter-spacing:-.5px;line-height:1.15}
+.stat span{font-size:13px;color:var(--mut)}
+.split{display:flex;height:16px;border-radius:99px;overflow:hidden;margin:10px 0 6px;background:var(--card2)}
+.split div{height:100%}
+.ca{background:var(--a)}.cb{background:var(--b)}
+.ta{color:var(--a)}.tb{color:var(--b)}
+.legend{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--a),var(--b))}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:99px;padding:5px 11px;font-size:14px}
+.emo{font-size:30px;letter-spacing:4px}
+.hours{display:flex;align-items:flex-end;gap:2px;height:70px;margin-top:12px}
+.hours div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.hours i{display:block;border-radius:3px 3px 0 0}
+.hlab{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:4px}
+.badge{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.badge:first-of-type{border-top:0}
+.badge .ic{font-size:30px;line-height:1}
+.steps{counter-reset:s;list-style:none}
+.steps li{counter-increment:s;padding:8px 0 8px 40px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:7px;width:28px;height:28px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:14px}
+.tabs{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin:14px 0 4px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--mut);font:inherit;font-weight:700;font-size:15px;padding:10px;border-radius:10px;cursor:pointer}
+.tabs button.on{background:var(--card2);color:var(--txt)}
+.feat{display:grid;gap:10px;margin-top:14px}
+.feat .stat{display:flex;gap:12px;align-items:flex-start}
+.feat .stat .ic{font-size:26px}
+.ring{width:170px;height:170px;margin:6px auto 4px;display:block}
+.center{text-align:center}
+.blur{filter:blur(7px);user-select:none;pointer-events:none}
+.lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,rgba(22,13,38,.2),rgba(22,13,38,.85));text-align:center;padding:20px}
+.lock .big{font-size:34px}
+.dim{padding:12px 0;border-top:1px solid var(--line)}
+.dim:first-of-type{border-top:0}
+.dim .hd{display:flex;justify-content:space-between;font-weight:700}
+.dim p{font-size:14px;color:var(--mut);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 4px;border-top:1px solid var(--line);text-align:center}
+th{color:var(--mut);font-weight:600}
+td:first-child,th:first-child{text-align:left}
+.months{display:flex;align-items:flex-end;gap:4px;height:130px;margin-top:14px}
+.months .m{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.months .m i{display:block}
+.months .mood{position:absolute;left:50%;transform:translate(-50%,50%);width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.mlab{display:flex;gap:4px;font-size:10px;color:var(--mut);margin-top:4px}
+.mlab span{flex:1;text-align:center;overflow:hidden}
+.moment{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.moment:first-of-type{border-top:0}
+.moment .ic{font-size:24px}
+.quote{font-style:italic;color:var(--mut);font-size:14px;word-break:break-word}
+.award{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:14px}
+.award .ic{font-size:30px}
+.award b{display:block;margin-top:4px}
+.award .who{font-weight:800;color:var(--b);font-size:18px}
+.award p{font-size:13px;color:var(--mut);margin-top:2px}
+.lb{display:flex;align-items:center;gap:10px;margin:8px 0}
+.lb .nm{width:34%;font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb .bar{flex:1;margin:0;height:14px}
+.lb .n{width:52px;text-align:right;font-size:13px;color:var(--mut)}
+input.code{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--txt);font:inherit;padding:12px;margin-top:8px}
+.err{background:rgba(255,79,139,.12);border:1px solid rgba(255,79,139,.5);border-radius:14px;padding:12px 14px;margin-top:12px;display:none}
+.loading{display:none;text-align:center;padding:60px 0}
+.spin{width:46px;height:46px;border-radius:50%;border:4px solid var(--card2);border-top-color:var(--a);animation:sp 1s linear infinite;margin:0 auto 14px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.reveal{animation:up .5s ease both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tease{cursor:pointer;border-style:dashed;border-color:rgba(255,181,71,.45);background:linear-gradient(180deg,rgba(255,181,71,.07),var(--bg2))}
+.tease:active{transform:scale(.99)}
+.lockchip{color:var(--a);letter-spacing:.5px}
+.blurline{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-weight:700;overflow:hidden}
+.tease-go{margin-top:10px;font-weight:800;color:var(--b);font-size:14px}
+.checks{text-align:left;display:grid;gap:8px;font-size:15px}
+.checks div{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.meter{position:relative;height:14px;border-radius:99px;margin:14px 0 6px;background:linear-gradient(90deg,#7ef0a6,#ffb547,#ff4f8b)}
+.meter i{position:absolute;top:50%;width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--bg);transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff}
+.lvl{font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;vertical-align:middle;margin-left:4px}
+.lvl.none{background:rgba(126,240,166,.15);color:var(--ok)}.lvl.some{background:rgba(255,181,71,.15);color:var(--b)}.lvl.high{background:rgba(255,79,139,.18);color:var(--a)}
+.qr{display:inline-block;background:#fff;padding:12px;border-radius:16px;margin-top:6px}
+.qr img,.qr canvas{display:block}
+.modal{position:fixed;inset:0;background:rgba(10,5,20,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal .sheet{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:24px;padding:24px;max-width:400px;width:100%;text-align:center}
+.modal .btn{width:100%}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:30px}
+.hidden{display:none!important}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:" ＋";color:var(--mut)}
+details[open] summary:after{content:" －"}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#" onclick="goHome();return false"><i>💞</i>Truly Compatible?</a>
+    <span class="pill">🔒 100% private</span>
+  </header>
+
+  <main id="home">
+    <h1>Are you<br><em>truly compatible?</em></h1>
+    <p class="lead">Your chat already knows. Upload it to find out who texts first, who's more into whom, both your personalities and your real compatibility score, in seconds.</p>
+
+    <div class="card glow" style="margin-top:22px">
+      <label class="btn" for="file">📤 Upload chat export</label>
+      <input id="file" type="file" accept=".txt,.zip,text/plain,application/zip" class="hidden">
+      <p class="small mut center" style="margin-top:10px">Your chat is analysed <b>on your phone</b>. It is never uploaded or stored anywhere.</p>
+      <div class="err" id="err"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn sec" onclick="runSample('duo')">💑 Try a couple sample</button>
+        <button class="btn sec" onclick="runSample('group')">👯 Try a group sample</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="kicker">How to export your chat</div>
+      <div class="tabs" id="ostabs"><button class="on" onclick="osTab(0)">Android</button><button onclick="osTab(1)">iPhone</button></div>
+      <ol class="steps" id="os0">
+        <li>Open the chat (a person or a group)</li>
+        <li>Tap <b>⋮</b> (top right) → <b>More</b> → <b>Export chat</b></li>
+        <li>Choose <b>Without media</b></li>
+        <li>Save it to <b>Files / Drive</b>, then come back and tap <b>Upload</b></li>
+      </ol>
+      <ol class="steps hidden" id="os1">
+        <li>Open the chat and tap the <b>name</b> at the top</li>
+        <li>Scroll down → <b>Export Chat</b> → <b>Without Media</b></li>
+        <li>Choose <b>Save to Files</b></li>
+        <li>Come back here, tap <b>Upload</b> and pick the <b>.zip</b> file</li>
+      </ol>
+    </div>
+
+    <div class="kicker" style="margin-top:22px">What you get</div>
+    <div class="feat">
+      <div class="stat"><span class="ic">✨</span><div><h3>Chat Wrapped <span class="chip" style="font-size:12px">FREE</span></h3><span>Who texts first, reply speed, night-owl stats, emoji fingerprint, signature words, "who likes whom more" and fun badges.</span></div></div>
+      <div class="stat"><span class="ic">💞</span><div><h3>Deep Personality &amp; Compatibility Report <span class="chip price" style="font-size:12px"></span></h3><span>A 9-trait personality profile for each of you, your texting archetype, a compatibility score across 9 areas, strengths, tips, your relationship timeline and key moments.</span></div></div>
+      <div class="stat"><span class="ic">🏆</span><div><h3>Group Chat Awards <span class="chip" style="font-size:12px">FREE</span></h3><span>The Ghost, the Meme Dealer, the Group Mom, the Conversation Killer… find out everyone's role in the group.</span></div></div>
+    </div>
+
+    <div class="card">
+      <div class="kicker">Privacy, honestly</div>
+      <p class="small mut">Everything happens inside your browser. Your messages are never sent to any server: you can even switch on airplane mode after this page loads. Results are for fun and are based on texting patterns only, not a judgment of anyone's relationship. Your chat includes other people's messages too, so share results kindly.</p>
+    </div>
+  </main>
+
+  <div class="loading" id="loading"><div class="spin"></div><b>Testing your compatibility…</b><p class="small mut">This happens on your device.</p></div>
+
+  <main id="result" class="hidden"></main>
+
+  <footer>Made with 💬 · Truly Compatible? is not affiliated with WhatsApp or Meta.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ===== SETTINGS: edit these ===== */
+window.CK_CONFIG = {
+  price: '₹99',                          // shown on the deep report
+  whatsapp: '917893744504',              // pre-booking number, country code + digits
+  siteLink: 'trulycompatible',                // text printed on share cards (e.g. your tinyurl)
+  amount: 99,                            // amount in rupees for the UPI payment
+  upiId: '9764809506@ybl',                           // e.g. 'yourname@ybl' (leave empty to show WhatsApp pre-booking instead)
+  upiName: 'Truly Compatible',           // name shown in the buyer's UPI app
+  unlockCodes: ['KUNDLI2026']            // codes you can give buyers who need help unlocking
+};
+</script>
+<script>/* Truly Compatible? core: parsing + analysis. Pure functions, no DOM. Runs entirely in the browser. */
+(function (root) {
+'use strict';
+
+const HOUR = 3600e3, DAY = 86400e3, GAP = 6 * HOUR;
+
+/* ---------------- Parsing ---------------- */
+const INVIS = /[‎‏‪-‮⁦-⁩﻿]/g;
+const HEAD = /^\[?(\d{1,4})[\/.\-](\d{1,2})[\/.\-](\d{2,4}),?\s+(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?\s*([ap]\.?\s?m\.?)?\]?\s*(?:[-–]\s*)?(.*)$/i;
+const MEDIA = [
+  [/^<?media omitted>?$/i, 'media'], [/^image omitted$/i, 'photo'], [/^photo omitted$/i, 'photo'],
+  [/^video omitted$/i, 'video'], [/^audio omitted$/i, 'voice'], [/^sticker omitted$/i, 'sticker'],
+  [/^gif omitted$/i, 'gif'], [/^document omitted$/i, 'doc'], [/^contact card omitted$/i, 'doc'],
+  [/^<attached: .*>$/i, 'media'], [/\.(jpe?g|png|webp|heic)\s*\(file attached\)$/i, 'photo'],
+  [/\.(mp4|3gp|mov)\s*\(file attached\)$/i, 'video'], [/\.(opus|m4a|aac|mp3|ogg)\s*\(file attached\)$/i, 'voice'],
+  [/\(file attached\)$/i, 'doc'], [/^<.*(omitted|weggelassen|omis|omitido).*>$/i, 'media']
+];
+const DELETED = /^(this message was deleted\.?|you deleted this message\.?|यह संदेश हटा दिया गया था|हा संदेश हटवला गेला)$/i;
+
+function cleanLine(l) { return l.replace(/[  ]/g, ' ').replace(INVIS, '').replace(/\r$/, ''); }
+
+function parseChat(raw) {
+  const lines = String(raw).split('\n').map(cleanLine);
+  const heads = [];
+  let maxA = 0, maxB = 0, yFirst = false;
+  for (const l of lines) {
+    const m = HEAD.exec(l);
+    if (m && +m[2] <= 31) { heads.push(m); if (m[1].length === 4) yFirst = true; maxA = Math.max(maxA, +m[1]); maxB = Math.max(maxB, +m[2]); }
+    else heads.push(null);
+  }
+  const order = yFirst ? 'YMD' : maxA > 12 ? 'DMY' : maxB > 12 ? 'MDY' : 'DMY';
+  const msgs = [];
+  let cur = null;
+  for (let i = 0; i < lines.length; i++) {
+    const m = heads[i];
+    if (!m) { if (cur && lines[i].trim() !== '') cur.text += '\n' + lines[i]; continue; }
+    let d, mo, y;
+    if (order === 'YMD') { y = +m[1]; mo = +m[2]; d = +m[3]; }
+    else if (order === 'DMY') { d = +m[1]; mo = +m[2]; y = +m[3]; }
+    else { mo = +m[1]; d = +m[2]; y = +m[3]; }
+    if (y < 100) y += 2000;
+    let h = +m[4];
+    const ap = (m[7] || '').toLowerCase().replace(/[^apm]/g, '');
+    if (ap === 'pm' && h < 12) h += 12;
+    if (ap === 'am' && h === 12) h = 0;
+    const t = new Date(y, mo - 1, d, h, +m[5], +(m[6] || 0)).getTime();
+    if (!isFinite(t) || mo < 1 || mo > 12) { if (cur) cur.text += '\n' + lines[i]; continue; }
+    const rest = m[8];
+    const ci = rest.indexOf(': ');
+    if (ci <= 0 || ci > 60) { cur = null; continue; } // system line
+    const sender = rest.slice(0, ci).trim();
+    cur = { t, sender, text: rest.slice(ci + 2) };
+    msgs.push(cur);
+  }
+  const out = [];
+  for (const m of msgs) {
+    let text = m.text.replace(/\s*<This message was edited>$/i, '').trim();
+    if (/end-to-end encrypted|security code (changed|with)|disappearing messages|^missed (voice|video) call|^null$|^you (created|joined|left|were added)/i.test(text)) continue;
+    let type = 'text', kind = '';
+    if (DELETED.test(text)) type = 'deleted';
+    else for (const [re, k] of MEDIA) if (re.test(text)) { type = 'media'; kind = k; break; }
+    if (type === 'media' && /^<?media omitted>?$/i.test(text)) kind = 'media';
+    if (/^(location|live location)( shared)?:/i.test(text) || /maps\.google\.com\/\?q=/.test(text)) { type = 'media'; kind = 'location'; }
+    out.push({ t: m.t, sender: m.sender, text, type, kind });
+  }
+  out.sort((a, b) => a.t - b.t);
+  return { messages: out, order };
+}
+
+/* ---------------- Lexicons ---------------- */
+const RE = {
+  emoji: /\p{Extended_Pictographic}/gu,
+  heart: /[❤♥💕💖💗💓💞💘💝😘🥰😍😚💋]/gu,
+  love: /\b(love you|love u|luv u|luv you|ily|miss you|miss u|missing you|jaan|jaanu|babu|baby|babe|sweetheart|darling|pyaar|pyar|prem|i love|love ya|cutie)\b|[❤♥💕💖💗💓💞😘🥰😍]/iu,
+  laugh: /\b(?:(?:ha){2,}h?|(?:ah){2,}|(?:he){2,}|lo+l+|lmf?ao+|rofl|xd)\b|[😂🤣😆😹]/iu,
+  q: /\?|^(kya|kab|kahan|kaha|kaise|kaisa|kaisi|kyu|kyun|kyon|what|why|how|when|where|who|which|kay|kuthe|kadhi|kasa|kashi|kon|kiti|kitne|kitna|did you|do you|are you|r u|can you|will you)\b/i,
+  dry: /^(ok|okay|okk+|k|kk+|hmm*|hm+|ohh*|oh ok|acha|accha|achha|acha|ha|haan|han|ya|yeah|yep|yes|no|nope|nhi|nahi|fine|cool|thik|theek|nice|hm ok)\.?!?$/i,
+  sorry: /\b(sorry|sry|sorryy+|maaf|maafi|apologi[sz]e)\b/i,
+  thanks: /\b(thanks|thank you|thank u|thnx|thx|ty|dhanyavad|shukriya)\b/i,
+  plan: /\b(plan|kal|tomorrow|tonight|weekend|kab milte|meet|milte|chalo|let'?s go|kitne baje|what time|booking|book|ticket|trip)\b/i,
+  gm: /\b(good morning|gm|gud mrng|good mrng|subh prabhat|suprabhat)\b/i,
+  gn: /\b(good night|gn|gud night|gud nyt|good nyt|shubh ratri|sweet dreams)\b/i,
+  pos: /\b(love|happy|great|good|awesome|amazing|nice|cute|beautiful|thanks|thank|yay|best|wow|sweet|perfect|proud|glad|excited|mast|badhiya|bhari|sundar|accha|achha|acha|khush|congrats|congratulations|super|lovely|fun|enjoy|enjoyed|haha|lol)\b|[😊😍🥰❤😘🤗😁👍🥳😄😃✨💯🙌]/giu,
+  neg: /\b(sad|angry|hate|upset|bad|worst|annoying|annoyed|tired|cry|crying|hurt|alone|lonely|bored|stupid|irritate|irritating|irritated|gussa|bura|dukh|fight|ugh|sick|stress|stressed|worried|scared|mad|disappointed|ignore|ignoring)\b|[😢😡😞😔💔😤😠😒🙄]/giu
+};
+const STOP = new Set(('the a an and or but if to of in on at for with is are was were be been it this that i you me my your we our he she they them his her its not no yes ok okay so do did does done have has had will would can could just like what when where why how who all from as by up out about there here then than too very also get got go going come came one two im i\'m u ur r y n s t m d ll ve re don\'t dont can\'t cant it\'s its that\'s thats what\'s whats let lets let\'s oh ohh hmm hm haha hahaha lol yeah ya yep hai ho ka ki ke ko to na nahi nhi kya me mai main mein tu tum tujhe mujhe mera meri mere tera teri tere haan han ha bhi aur ye yeh wo woh toh se kar kr karo raha rahi rahe hu hoon hun tha thi the ek aap h k hi hain hy he ne par pe kuch kya koi sab ab abhi jo jab tab fir phir ahe aahe mi la ani pan kay kasa kashi nako hota hoti hote ani tar mala tula tyala majha tujha he ti to te ka kahi ky media omitted image video audio sticker deleted message omitted null https http www com gif document attached file this was edited').split(' '));
+
+function words(text) { return (text.toLowerCase().match(/[\p{L}\p{M}']+/gu) || []).map(w => w.replace(/^'+|'+$/g, '')).filter(Boolean); }
+function countRe(re, s) { re.lastIndex = 0; const m = s.match(re); return m ? m.length : 0; }
+
+/* ---------------- Analysis ---------------- */
+const dayKey = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const monthKey = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+const median = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+
+function blankPerson(name) {
+  return { name, msgs: 0, text: 0, words: 0, chars: 0, media: 0, mediaKinds: {}, deleted: 0, emojis: 0, emojiCounts: {}, hearts: 0,
+    love: 0, laugh: 0, q: 0, dry: 0, sorry: 0, thanks: 0, plan: 0, gm: 0, gn: 0, pos: 0, neg: 0, short: 0,
+    hours: new Array(24).fill(0), week: new Array(7).fill(0), night: 0, morning: 0,
+    starts: 0, ends: 0, doubles: 0, replies: [], fastest: null, longest: null, wordCounts: {}, days: new Set(),
+    laughAtOther: 0, selfFollow: 0, qAnswered: 0, qAsked: 0, longMsgs: 0, burstMax: 0 };
+}
+
+function analyze(parsed) {
+  const all = parsed.messages;
+  if (all.length < 10) throw new Error('Too few messages found. Please export the chat again (choose "Without media") and upload the .txt or .zip file.');
+  const counts = {};
+  for (const m of all) counts[m.sender] = (counts[m.sender] || 0) + 1;
+  let names = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+  if (names.length > 2) { const min = Math.max(2, all.length * 0.002); names = names.filter(n => counts[n] >= min); }
+  if (names.length < 2) throw new Error('Only one person found in this chat. Truly Compatible? needs at least two people talking.');
+  const idx = {}; names.forEach((n, i) => idx[n] = i);
+  const msgs = all.filter(m => idx[m.sender] !== undefined).map(m => ({ ...m, s: idx[m.sender] }));
+  const P = names.map(blankPerson);
+  const months = {}, dayCounts = {};
+  let first = msgs[0], maxGap = { ms: 0, from: 0, to: 0 }, firstLove = null, firstMiss = null, burst = 0;
+  const pairs = {};
+  for (let i = 0; i < msgs.length; i++) {
+    const m = msgs[i], p = P[m.s], prev = msgs[i - 1], next = msgs[i + 1];
+    const d = new Date(m.t), h = d.getHours();
+    p.msgs++; p.hours[h]++; p.week[d.getDay()]++; p.days.add(dayKey(m.t));
+    if (h >= 23 || h < 4) p.night++;
+    if (h >= 5 && h < 9) p.morning++;
+    const mk = monthKey(m.t);
+    if (!months[mk]) months[mk] = { counts: new Array(names.length).fill(0), pos: 0, neg: 0 };
+    months[mk].counts[m.s]++;
+    const dk = dayKey(m.t); dayCounts[dk] = (dayCounts[dk] || 0) + 1;
+    // conversation starts / ends
+    if (!prev || m.t - prev.t >= GAP) p.starts++;
+    if (!next || next.t - m.t >= GAP) p.ends++;
+    if (prev && m.t - prev.t > maxGap.ms) maxGap = { ms: m.t - prev.t, from: prev.t, to: m.t };
+    if (prev && prev.s === m.s) { burst++; p.selfFollow++; if (m.t - prev.t > 10 * 60e3 && m.t - prev.t < GAP) p.doubles++; } else burst = 1;
+    p.burstMax = Math.max(p.burstMax, burst);
+    if (prev && prev.s !== m.s) {
+      const dt = m.t - prev.t;
+      if (dt < GAP) {
+        p.replies.push(dt);
+        if (p.fastest === null || dt < p.fastest) p.fastest = dt;
+        if (dt < 30 * 60e3) { const k = prev.s + '>' + m.s; pairs[k] = (pairs[k] || 0) + 1; }
+        if (m.type === 'text' && RE.laugh.test(m.text)) p.laughAtOther++;
+      }
+    }
+    if (m.type === 'media') { p.media++; p.mediaKinds[m.kind] = (p.mediaKinds[m.kind] || 0) + 1; continue; }
+    if (m.type === 'deleted') { p.deleted++; continue; }
+    const tx = m.text, w = words(tx);
+    p.text++; p.words += w.length; p.chars += tx.length;
+    if (w.length <= 2) p.short++;
+    if (w.length >= 25) p.longMsgs++;
+    if (!p.longest || w.length > p.longest.n) p.longest = { n: w.length, t: m.t };
+    const em = tx.match(RE.emoji) || [];
+    p.emojis += em.length; for (const e of em) p.emojiCounts[e] = (p.emojiCounts[e] || 0) + 1;
+    p.hearts += countRe(RE.heart, tx);
+    const isLove = RE.love.test(tx);
+    if (isLove) { p.love++; if (!firstLove && /love/i.test(tx) && /\b(i love|love you|love u|luv u|ily|love ya)\b/i.test(tx)) firstLove = { t: m.t, s: m.s, text: tx }; }
+    if (!firstMiss && /\b(miss you|miss u|missing you)\b/i.test(tx)) firstMiss = { t: m.t, s: m.s, text: tx };
+    if (RE.laugh.test(tx)) p.laugh++;
+    if (RE.q.test(tx)) {
+      p.q++; p.qAsked++;
+      for (let j = i + 1; j < msgs.length && msgs[j].t - m.t < HOUR; j++) if (msgs[j].s !== m.s) { p.qAnswered++; break; }
+    }
+    if (RE.dry.test(tx.trim())) p.dry++;
+    if (RE.sorry.test(tx)) p.sorry++;
+    if (RE.thanks.test(tx)) p.thanks++;
+    if (RE.plan.test(tx)) p.plan++;
+    if (RE.gm.test(tx)) p.gm++;
+    if (RE.gn.test(tx)) p.gn++;
+    const pc = countRe(RE.pos, tx), nc = countRe(RE.neg, tx);
+    p.pos += pc; p.neg += nc; months[mk].pos += pc; months[mk].neg += nc;
+    for (const x of w) if (x.length >= 3 && !STOP.has(x) && !/^\d+$/.test(x)) p.wordCounts[x] = (p.wordCounts[x] || 0) + 1;
+  }
+  // streaks
+  const dayList = Object.keys(dayCounts).sort();
+  let streak = { n: 0, end: null }, run = 0, prevD = null;
+  for (const k of dayList) {
+    const t = new Date(k + 'T12:00:00').getTime();
+    run = prevD !== null && Math.round((t - prevD) / DAY) === 1 ? run + 1 : 1;
+    if (run > streak.n) streak = { n: run, end: k };
+    prevD = t;
+  }
+  const busiestDay = dayList.reduce((a, k) => dayCounts[k] > (dayCounts[a] || 0) ? k : a, dayList[0]);
+  const span = Math.max(1, Math.round((msgs[msgs.length - 1].t - msgs[0].t) / DAY) + 1);
+  const allHours = new Array(24).fill(0); P.forEach(p => p.hours.forEach((v, i) => allHours[i] += v));
+  const nameTokens = new Set(names.flatMap(n => words(n)));
+  P.forEach((p, i) => {
+    p.share = p.msgs / msgs.length;
+    p.avgWords = p.text ? p.words / p.text : 0;
+    p.medReply = median(p.replies);
+    p.topEmoji = Object.entries(p.emojiCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    p.activeDays = p.days.size; delete p.days;
+    const others = {}; P.forEach((o, j) => { if (j !== i) for (const [w, c] of Object.entries(o.wordCounts)) others[w] = (others[w] || 0) + c; });
+    const otherTotal = Math.max(1, P.reduce((s, o, j) => j !== i ? s + o.words : s, 0)), selfTotal = Math.max(1, p.words);
+    p.signature = Object.entries(p.wordCounts).filter(([w, c]) => c >= 3 && !nameTokens.has(w))
+      .map(([w, c]) => [w, c, ((c / selfTotal) / (((others[w] || 0) + 1) / otherTotal)) * Math.log(c + 1)])
+      .sort((a, b) => b[2] - a[2]).slice(0, 6).map(([w, c]) => [w, c]);
+    p.topWords = Object.entries(p.wordCounts).filter(([w]) => !nameTokens.has(w)).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  });
+  P.forEach(p => delete p.wordCounts);
+  const totalWords = P.reduce((s, p) => s + p.words, 0);
+  return {
+    names, people: P, total: msgs.length, totalWords, span, activeDays: dayList.length, streak, maxGap,
+    busiestDay: { day: busiestDay, n: dayCounts[busiestDay] }, busiestHour: allHours.indexOf(Math.max(...allHours)),
+    months: Object.keys(months).sort().map(k => ({ k, ...months[k] })), first: { t: first.t, s: first.s, text: first.type === 'text' ? first.text : '(a ' + (first.kind || 'media') + ')' },
+    firstLove, firstMiss, pairs, start: msgs[0].t, end: msgs[msgs.length - 1].t, isGroup: names.length > 2, msgs
+  };
+}
+
+/* ---------------- Scoring helpers ---------------- */
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const scale = (x, lo, hi) => Math.round(clamp(5 + 93 * (x - lo) / (hi - lo), 5, 98));
+const per100 = (n, p) => p.msgs ? 100 * n / p.msgs : 0;
+const perText = (n, p) => p.text ? 100 * n / p.text : 0;
+
+function fmtDur(ms) {
+  if (ms == null) return '–';
+  const s = ms / 1000;
+  if (s < 60) return 'under 1 min';
+  if (s < 3600) return Math.round(s / 60) + ' min';
+  if (s < 86400) { const h = s / 3600; return (h < 10 ? h.toFixed(1).replace(/\.0$/, '') : Math.round(h)) + ' hr'; }
+  return Math.round(s / 86400) + ' days';
+}
+
+/* ---------------- Fun (free) for two people ---------------- */
+function interestIndex(a, b, A) {
+  const parts = [];
+  const bal = (x, y) => (x + y) ? x / (x + y) : 0.5;
+  parts.push([bal(a.starts, b.starts), 2]);
+  parts.push([bal(a.msgs, b.msgs), 1.5]);
+  parts.push([bal(a.words, b.words), 1]);
+  parts.push([bal(a.q, b.q), 1]);
+  parts.push([bal(a.love + a.hearts, b.love + b.hearts), 1.5]);
+  parts.push([bal(a.doubles, b.doubles), 1]);
+  if (a.medReply != null && b.medReply != null) parts.push([bal(1 / Math.max(a.medReply, 5e3), 1 / Math.max(b.medReply, 5e3)), 2]);
+  const w = parts.reduce((s, p) => s + p[1], 0);
+  const v = parts.reduce((s, p) => s + p[0] * p[1], 0) / w;
+  return Math.round(clamp(v * 100, 3, 97));
+}
+
+const BADGES = [
+  { id: 'essay', name: 'The Essay Writer', icon: '📜', score: p => p.avgWords, min: 9, line: p => `Averages ${p.avgWords.toFixed(1)} words a message. Paragraphs are a love language.` },
+  { id: 'emoji', name: 'The Emoji Speaker', icon: '🤩', score: p => perText(p.emojis, p), min: 35, line: p => `${Math.round(perText(p.emojis, p))} emojis per 100 messages. Why use words?` },
+  { id: 'night', name: 'The Night Owl', icon: '🦉', score: p => per100(p.night, p), min: 12, line: p => `${Math.round(per100(p.night, p))}% of their messages are sent after 11 pm.` },
+  { id: 'early', name: 'The Early Bird', icon: '🐦', score: p => per100(p.morning, p), min: 10, line: p => `${Math.round(per100(p.morning, p))}% of their texts land before 9 am.` },
+  { id: 'hmm', name: 'The "Hmm" Person', icon: '😶', score: p => perText(p.dry, p), min: 12, line: p => `${p.dry} replies were just "ok", "hmm" or "k". Iconic.` },
+  { id: 'laugh', name: 'The Laugh Track', icon: '😂', score: p => perText(p.laugh, p), min: 10, line: p => `Laughed ${p.laugh} times. Easiest audience ever.` },
+  { id: 'q', name: 'The Interviewer', icon: '🎤', score: p => perText(p.q, p), min: 15, line: p => `Asked ${p.q} questions. Curiosity level: detective.` },
+  { id: 'voice', name: 'The Voice-Note Addict', icon: '🎙️', score: p => per100(p.mediaKinds.voice || 0, p), min: 3, line: p => `${p.mediaKinds.voice} voice notes. Typing is overrated.` },
+  { id: 'double', name: 'The Double Texter', icon: '📨', score: p => per100(p.doubles, p), min: 3, line: p => `Double-texted ${p.doubles} times. Patience? Never heard of it.` },
+  { id: 'starter', name: 'The Conversation Starter', icon: '🔥', score: p => p.starts / Math.max(1, p.msgs) * 100, min: 0, line: p => `Started ${p.starts} conversations.` },
+  { id: 'sweet', name: 'The Sweetheart', icon: '💗', score: p => per100(p.love + p.hearts, p), min: 6, line: p => `${p.love + p.hearts} hearts and loving words. Soft core.` },
+  { id: 'sorry', name: 'The Apologiser', icon: '🙏', score: p => perText(p.sorry, p), min: 2, line: p => `Said sorry ${p.sorry} times.` },
+  { id: 'deleter', name: 'The Mystery Deleter', icon: '🕵️', score: p => per100(p.deleted, p), min: 1, line: p => `Deleted ${p.deleted} messages. We will never know.` },
+  { id: 'sticker', name: 'The Sticker Collector', icon: '🃏', score: p => per100((p.mediaKinds.sticker || 0) + (p.mediaKinds.gif || 0), p), min: 4, line: p => `${(p.mediaKinds.sticker || 0) + (p.mediaKinds.gif || 0)} stickers & GIFs deployed.` },
+  { id: 'speed', name: 'The Speed Replier', icon: '⚡', score: p => p.medReply == null ? 0 : 100 - Math.min(100, p.medReply / 6000), min: 70, line: p => `Usually replies in ${fmtDur(p.medReply)}. Phone glued to hand.` }
+];
+
+function pickBadges(people, perPerson) {
+  // each badge to the person most above the others; ensure per-person list
+  const out = people.map(() => []);
+  for (const b of BADGES) {
+    const scores = people.map(b.score);
+    const best = scores.indexOf(Math.max(...scores));
+    if (scores[best] >= b.min && scores[best] > 0) {
+      const others = scores.filter((_, i) => i !== best);
+      const margin = scores[best] - Math.max(0, ...others);
+      out[best].push({ ...b, margin: margin / Math.max(1, scores[best]), line: b.line(people[best]) });
+    }
+  }
+  out.forEach(l => l.sort((x, y) => y.margin - x.margin));
+  return out.map(l => l.slice(0, perPerson));
+}
+
+function funDuo(A) {
+  const [a, b] = A.people;
+  return { interest: [interestIndex(a, b), 100 - interestIndex(a, b)], badges: pickBadges(A.people, 3) };
+}
+
+/* ---------------- Deep report (paid) ---------------- */
+function styleOf(p) {
+  const v = per100(p.mediaKinds.voice || 0, p), st = per100((p.mediaKinds.sticker || 0) + (p.mediaKinds.gif || 0), p);
+  if (v >= 5) return ['Voice-noter', 'Prefers talking over typing; tone matters to them.'];
+  if (perText(p.emojis, p) >= 60) return ['Emoji speaker', 'Communicates feelings through emojis more than words.'];
+  if (st >= 6) return ['Sticker comedian', 'Reacts with stickers and GIFs; humour first.'];
+  if (p.avgWords >= 9) return ['Essay writer', 'Long, thoughtful messages; likes to explain fully.'];
+  if (p.burstMax >= 8 || p.avgWords < 4) return ['Rapid-fire texter', 'Sends many short messages in a row, thinking out loud.'];
+  return ['Balanced texter', 'A natural mix of short replies and longer messages.'];
+}
+
+/* ---------------- Relationship signals (deep report) ---------------- */
+const LX = {
+  care: /\b(did you eat|have you eaten|had (your )?(lunch|dinner|breakfast)|khana khaya|khaana khaya|kuch khaya|jevlas|jevla ka|reached\b|pahuch gaye|pahuch gayi|pahunch|pohoch|take care|tc\b|are you ok|are you okay|r u ok|you okay|u okay|get well|drink water|paani pi|sleep early|so ja|soja|take rest|rest kar|how are you|how r u|how was your day|how was the day|how was (work|office|college|class)|din kaisa|kaisa raha|kasa hota|medicine|dawai|feeling better|safe\b)\b/i,
+  open: /\b(i feel|i'?m feeling|im feeling|i felt|feeling (low|sad|lonely|lost|scared|happy|blessed)|scared|afraid|insecure|lonely|anxious|overthinking|overthink|i need you|need you|hurt|crying|cried|honestly|to be honest|tbh|i trust|trust you|promise|bura lag|dar lag|feel ho|my heart|meant a lot|means a lot|i was wrong|i'?m scared|i miss)\b/i,
+  future: /\b(we|us|our|ours|let'?s|lets|future|someday|one day|together|forever|marry|married|marriage|shaadi|lagna|wedding|our home|move in|settle|hum dono|humara|hamara|apan|aaplya|next year|years from now|grow old)\b/gi,
+  compliment: /\b(beautiful|handsome|cute|pretty|gorgeous|stunning|proud of you|you'?re amazing|you are amazing|you'?re the best|smart|you look|looking good|sundar|lucky to have|best thing|you'?re so sweet|so sweet)\b/i,
+  touch: /\b(hug|hugs|kiss|kisses|cuddle|cuddles|jhappi|hold you|hold your hand|in your arms)\b|[🤗😘💋🫂]/iu,
+  gift: /\b(gift|surprise|flowers|chocolates?|ordered (it )?for you|sent you|bought (it )?for you|for you only|treat)\b|[🎁💐🌹🍫]/iu,
+  anxious: /(hello\?+|hello+o\b|reply\?|reply me|reply kar|reply de|answer me|are you mad|are you angry|you mad\??|naraz|gussa ho|why (aren'?t|arent) you replying|why no reply|ignor(e|ing) (kar|me)|you there\??|online ho|seen kar|left me on seen|\?\?\?)/i,
+  conflict: /\b(you never|you always|whatever|leave it|chhodo|chod do|jaane do|forget it|i don'?t care|dont care|don'?t talk to me|stop it|i'?m done|im done|why did you|how could you|you don'?t care|you don'?t understand|you hurt me|hurt me|are you serious|seriously\?|ok fine|k fine|fine then|don'?t text me|naraz|gussa|mood off|i hate (you|this)|you ignored|ignoring me|so rude|don'?t care anymore)\b|[😡😤😠💔🙄]/iu,
+  repair: /\b(sorry|sry|my bad|maaf|forgive|i understand|you'?re right|my fault|galti|won'?t happen again|let'?s not fight|i love you|love you)\b|[🥺🫂]/i
+};
+const per = (n, d) => d ? n / d : 0;
+
+function signals(A) {
+  const M = A.msgs, P = A.people, n = P.length;
+  const S = P.map(() => ({ care: 0, open: 0, future: 0, compliment: 0, touch: 0, gift: 0, anxious: 0, conflictMsgs: 0, ghosted: 0, ghostedLongest: 0, zombie: 0, repairsFirst: 0, conflictsStarted: 0, unansweredQ: 0 }));
+  for (const m of M) {
+    if (m.type !== 'text') continue;
+    const s = S[m.s], t = m.text;
+    if (LX.care.test(t)) s.care++;
+    if (LX.open.test(t)) s.open++;
+    LX.future.lastIndex = 0; s.future += (t.match(LX.future) || []).length;
+    if (LX.compliment.test(t)) s.compliment++;
+    if (LX.touch.test(t)) s.touch++;
+    if (LX.gift.test(t)) s.gift++;
+    if (LX.anxious.test(t)) s.anxious++;
+    if (LX.conflict.test(t)) s.conflictMsgs++;
+  }
+  // ghosting: a message that expected a reply, followed by 3+ days of silence
+  const ghosts = [];
+  for (let i = 0; i < M.length - 1; i++) {
+    const gap = M[i + 1].t - M[i].t;
+    const lm = M[i], expects = lm.type === 'text' && !RE.dry.test(lm.text.trim()) && !RE.gn.test(lm.text) && (/\?/.test(lm.text) || words(lm.text).length >= 4);
+    if (gap >= 3 * DAY && expects) {
+      const ghoster = 1 - M[i].s, waited = M[i].s;
+      S[ghoster].ghosted++; S[ghoster].ghostedLongest = Math.max(S[ghoster].ghostedLongest, gap);
+      const back = M[i + 1].s === ghoster; if (back) S[ghoster].zombie++;
+      ghosts.push({ t: M[i].t, gap, ghoster, waited, cameBack: back, last: M[i].type === 'text' ? M[i].text : '' });
+      if (M[i].type === 'text' && /\?/.test(M[i].text)) S[ghoster].unansweredQ++;
+    }
+  }
+  // conflicts: clusters of conflict messages, then who repairs first
+  const fights = [];
+  for (let i = 0; i < M.length; i++) {
+    const m = M[i];
+    if (m.type !== 'text' || !LX.conflict.test(m.text)) continue;
+    let hits = 1, j = i + 1, people = new Set([m.s]);
+    for (; j < M.length && M[j].t - m.t < 2 * HOUR; j++) if (M[j].type === 'text' && LX.conflict.test(M[j].text)) { hits++; people.add(M[j].s); }
+    if (hits >= 3 && people.size === 2 && (!fights.length || m.t - fights[fights.length - 1].t > DAY)) {
+      const f = { t: m.t, by: m.s, repairBy: null, repairAfter: null };
+      for (let k = i + 1; k < M.length && M[k].t - m.t < 3 * DAY; k++) if (M[k].type === 'text' && LX.repair.test(M[k].text) && M[k].t - m.t > 10 * 60e3) { f.repairBy = M[k].s; f.repairAfter = M[k].t - m.t; break; }
+      fights.push(f); S[m.s].conflictsStarted++; if (f.repairBy != null) S[f.repairBy].repairsFirst++;
+      i = j;
+    }
+  }
+  // phases & momentum
+  const end = A.end, start = A.start;
+  const inWin = (a, b) => M.filter(m => m.t >= a && m.t < b);
+  const recent = inWin(end - 60 * DAY, end + 1), before = inWin(end - 120 * DAY, end - 60 * DAY);
+  let trend = null;
+  if (end - start >= 120 * DAY && before.length > 20) {
+    const r = recent.length / before.length;
+    trend = { ratio: r, recent: recent.length, before: before.length, label: r >= 1.15 ? 'Heating up' : r <= 0.7 ? 'Cooling down' : r <= 0.88 ? 'Slowing a little' : 'Steady' };
+  }
+  const firstMonth = inWin(start, start + 30 * DAY), rest = M.filter(m => m.t >= start + 30 * DAY);
+  const affRate = arr => per(arr.filter(m => m.type === 'text' && (RE.love.test(m.text) || LX.compliment.test(m.text))).length, arr.length);
+  const early = affRate(firstMonth), later = affRate(rest);
+  const loveBomb = rest.length > 300 && firstMonth.length > 50 && early >= 0.12 && early >= 2.2 * later;
+  // hot & cold: how much each person's monthly activity swings
+  const hotCold = P.map((p, i) => {
+    const xs = A.months.slice(0, -1).map(mm => mm.counts[i]); if (xs.length < 3) return 0;
+    const mean = xs.reduce((a, b) => a + b, 0) / xs.length; const sd = Math.sqrt(xs.reduce((a, b) => a + (b - mean) ** 2, 0) / xs.length);
+    return mean ? sd / mean : 0;
+  });
+  return { S, ghosts, fights, trend, loveBomb, early, later, hotCold, firstMonth: firstMonth.length };
+}
+
+function attachment(p, s, o) {
+  const anxious = Math.round(0.25 * scale(per100(p.doubles, p), 0.5, 8) + 0.3 * scale(perText(s.anxious, p), 0, 4) + 0.25 * scale(per(p.selfFollow, p.msgs), 0.25, 0.75) + 0.2 * (p.medReply == null ? 50 : scale(-Math.log10(Math.max(p.medReply, 5000) / 1000), -Math.log10(3 * 3600), -Math.log10(15))));
+  const avoid = Math.round(0.3 * (p.medReply == null ? 50 : scale(Math.log10(Math.max(p.medReply, 5000) / 1000), Math.log10(60), Math.log10(4 * 3600))) + 0.25 * scale(perText(p.dry, p), 5, 35) + 0.25 * (100 - scale(per100(p.love + p.hearts * 0.5, p), 0, 10)) + 0.2 * scale(s.ghosted, 0, 6));
+  let type, desc;
+  if (anxious >= 62 && avoid >= 58) { type = 'Push & Pull'; desc = 'Craves closeness but sometimes pulls away when things get intense. Reassurance helps more than space.'; }
+  else if (anxious >= 62 && anxious > avoid + 8) { type = 'Anxious-leaning'; desc = 'Feels connection through constant contact. A late reply can feel like distance, so reassurance and quick check-ins matter a lot.'; }
+  else if (avoid >= 60 && avoid > anxious + 8) { type = 'Avoidant-leaning'; desc = 'Values independence and space. Shows care in quieter ways, and too much pressure can make them withdraw.'; }
+  else { type = 'Secure'; desc = 'Comfortable with closeness and with space. Replies steadily without panic or games, which makes the other person feel safe.'; }
+  return { type, desc, anxious, avoid };
+}
+
+function loveLanguage(p, s) {
+  const L = [
+    ['Words of affirmation', '💌', per100(p.love + s.compliment * 1.5, p) / 6, 'Says what they feel: "love you", "proud of you", compliments. Hearing it matters to them too.'],
+    ['Quality time', '⏳', (per100(p.longMsgs, p) / 6 + perText(p.q, p) / 25 + per100(p.night, p) / 30) / 1.6, 'Long talks, questions and late-night conversations: undivided attention is how they love.'],
+    ['Acts of care', '🍲', per100(s.care, p) / 2.5, '"Did you eat?", "Reached home?", "Take care": they show love by looking after you.'],
+    ['Physical touch', '🫂', per100(s.touch, p) / 2.5, 'Hugs, kisses and cuddles, even in emojis. Closeness is their love language.'],
+    ['Gifts & surprises', '🎁', per100(s.gift, p) / 1.2, 'Surprises, treats and little things "for you": they show love through thoughtful gestures.']
+  ].sort((a, b) => b[2] - a[2]);
+  if (L[0][2] < 0.35) return { top: ['Still a mystery', '🔮', 0, 'Not enough loving signals in the chat to tell yet. They may show love more in person.'], second: L[0] };
+  return { top: L[0], second: L[1] };
+}
+
+const DIMS = [
+  { id: 'open', label: 'Emotional openness', icon: '🫶', calc: (p, s) => Math.round(0.6 * scale(perText(s.open, p), 0, 6) + 0.4 * scale(p.avgWords, 2, 12)),
+    text: (p, s, v) => v >= 70 ? `${p.name} lets the other person in: feelings, fears and honest moments come through (${s.open} openly emotional messages).` : v >= 40 ? `${p.name} opens up when it matters (${s.open} vulnerable moments), but keeps some things inside.` : `${p.name} rarely puts feelings into words on chat (${s.open} vulnerable moments). It may take time, or a face-to-face talk, for them to open up.` },
+  { id: 'warmth', label: 'Affection', icon: '💗', calc: (p, s) => scale(per100(p.love + p.hearts * 0.5 + s.compliment, p), 0, 12),
+    text: (p, s, v) => v >= 70 ? `Love comes easily to ${p.name}: ${p.love} loving messages, ${s.compliment} compliments and ${p.hearts} hearts.` : v >= 40 ? `${p.name} shows affection in measured doses (${p.love} loving messages), so it means more when it comes.` : `${p.name} rarely says it in words (${p.love} loving messages). Their love probably shows in what they do.` },
+  { id: 'care', label: 'Care & attentiveness', icon: '🍲', calc: (p, s) => Math.round(0.6 * scale(per100(s.care, p), 0, 4) + 0.4 * scale(per(p.qAnswered, p.qAsked), 0.3, 0.95)),
+    text: (p, s, v) => v >= 70 ? `${p.name} looks after the other: ${s.care} "did you eat / reached home / take care" moments.` : v >= 40 ? `${p.name} checks in now and then (${s.care} caring check-ins).` : `Caring check-ins are rare from ${p.name} (${s.care}). A simple "reached home?" can mean a lot.` },
+  { id: 'responsive', label: 'Reliability', icon: '🤝', calc: (p, s) => Math.round(0.6 * (p.medReply == null ? 50 : scale(-Math.log10(Math.max(p.medReply, 5000) / 1000), -Math.log10(3 * 3600), -Math.log10(15))) + 0.4 * (100 - scale(s.ghosted, 0, 8))),
+    text: (p, s, v) => `Usually replies in ${fmtDur(p.medReply)}` + (s.ghosted ? ` and went silent for 3+ days ${s.ghosted} time${s.ghosted > 1 ? 's' : ''}. ` : ' and never went silent for days. ') + (v >= 70 ? 'Someone you can count on.' : v >= 40 ? 'Mostly dependable.' : 'Inconsistent replies can leave the other person guessing.') },
+  { id: 'initiative', label: 'Initiative', icon: '🔥', calc: (p, s, o) => scale(p.starts / Math.max(1, p.starts + o.starts), 0.15, 0.75),
+    text: (p, s, v, o) => v >= 70 ? `${p.name} reaches out first most of the time (${p.starts} vs ${o.starts} conversation starts).` : v >= 40 ? `Conversation starts are fairly shared (${p.starts} vs ${o.starts}). Nobody is chasing.` : `${p.name} usually waits to be texted (${p.starts} vs ${o.starts} starts). The other person may sometimes feel they're always the one reaching out.` },
+  { id: 'curious', label: 'Interest in the other', icon: '🔍', calc: p => scale(perText(p.q, p), 2, 25),
+    text: (p, s, v) => v >= 70 ? `${p.name} asks a lot (${p.q} questions): genuinely curious about the other person's life.` : v >= 40 ? `${p.name} asks a healthy number of questions (${p.q}).` : `${p.name} asks few questions (${p.q}): more of a sharer than an asker.` },
+  { id: 'future', label: 'Future focus', icon: '🌅', calc: (p, s) => scale(per100(s.future, p), 1, 15),
+    text: (p, s, v) => v >= 70 ? `${p.name} talks in "we" and "us": plans, someday, together (${s.future} future-and-us words).` : v >= 40 ? `${p.name} sometimes talks about "us" and plans (${s.future} times).` : `${p.name} mostly lives in the present on chat; "we", "us" and future plans rarely come up (${s.future}).` },
+  { id: 'humor', label: 'Playfulness', icon: '😂', calc: p => scale(perText(p.laugh, p), 1, 18),
+    text: (p, s, v) => v >= 70 ? `${p.name} brings the fun (${p.laugh} laughs).` : v >= 40 ? `A steady sense of humour (${p.laugh} laughs).` : `${p.name} keeps chat on the serious side (${p.laugh} laughs).` },
+  { id: 'positive', label: 'Emotional positivity', icon: '🌞', calc: p => scale((p.pos - p.neg) / Math.max(1, p.pos + p.neg), -0.1, 0.85),
+    text: (p, s, v) => v >= 70 ? `${p.name} lifts the mood: far more positive words than negative (${p.pos} vs ${p.neg}).` : v >= 40 ? `${p.name} shares both good days and bad ones honestly.` : `${p.name} often uses the chat to vent (${p.neg} negative expressions). Being heard matters deeply to them.` }
+];
+
+const ARCH = {
+  open: ['The Open Book', 'Wears their heart on their sleeve and lets people all the way in.'],
+  warmth: ['The Romantic', 'Leads with love and is never shy about saying how much someone matters.'],
+  care: ['The Caretaker', 'Shows love by looking after you: always checking you ate, slept and got home safe.'],
+  responsive: ['The Anchor', 'Steady and dependable; their consistency makes people feel safe.'],
+  initiative: ['The Chaser', 'The one who reaches out first and keeps the connection alive.'],
+  curious: ['The Listener', 'Endlessly curious about the other person and great at deep conversations.'],
+  future: ['The Dreamer', 'Always thinking about "us" and what comes next.'],
+  humor: ['The Entertainer', 'Keeps things light; laughter is how they bond.'],
+  positive: ['The Sunshine', 'Brings good energy and encouragement to every conversation.']
+};
+
+function cosine(x, y) { let d = 0, a = 0, b = 0; for (let i = 0; i < x.length; i++) { d += x[i] * y[i]; a += x[i] * x[i]; b += y[i] * y[i]; } return a && b ? d / Math.sqrt(a * b) : 0; }
+
+function deepDuo(A) {
+  if (A._deep) return A._deep;
+  const [a, b] = A.people, G = signals(A), [sa, sb] = G.S;
+  const prof = [a, b].map((p, i) => {
+    const o = i ? a : b, s = G.S[i];
+    const dims = DIMS.map(d => { const v = d.calc(p, s, o, A); return { id: d.id, label: d.label, icon: d.icon, score: v, text: d.text(p, s, v, o, A) }; });
+    const ranked = [...dims].sort((x, y) => y.score - x.score);
+    const [an, ad] = ARCH[ranked[0].id];
+    return { name: p.name, dims, archetype: an, archDesc: ad, style: styleOf(p), attach: attachment(p, s, o), love: loveLanguage(p, s),
+      summary: `${ad} Their strongest side is ${ranked[0].label.toLowerCase()} (${ranked[0].score}/100); their quietest is ${ranked[ranked.length - 1].label.toLowerCase()} (${ranked[ranked.length - 1].score}/100).` };
+  });
+  const na = a.name.split(' ')[0], nb = b.name.split(' ')[0];
+  const bal = (x, y) => (x + y) ? 1 - Math.abs(x - y) / (x + y) : 1;
+  const sub = [];
+  // 1 investment
+  const invA = interestIndex(a, b), invest = Math.round(100 * (0.3 * bal(a.msgs, b.msgs) + 0.2 * bal(a.words, b.words) + 0.25 * bal(a.starts, b.starts) + 0.25 * bal(a.love + a.hearts + sa.compliment, b.love + b.hearts + sb.compliment)));
+  const more = invA >= 50 ? na : nb;
+  sub.push({ id: 'invest', label: 'Mutual investment', icon: '⚖️', score: clamp(invest, 5, 98),
+    text: invest >= 80 ? `You both give almost equally: messages, effort and love are shared. Nobody is chasing.` : invest >= 60 ? `Mostly mutual, though ${more} puts in a little more (${Math.max(invA, 100 - invA)}% of the effort).` : `${more} is carrying most of this connection (${Math.max(invA, 100 - invA)}% of the effort). Unequal effort is one of the quietest reasons people drift apart.` });
+  // 2 emotional openness match
+  const oa = prof[0].dims[0].score, ob = prof[1].dims[0].score, openM = Math.round(0.55 * (oa + ob) / 2 + 0.45 * (100 - Math.abs(oa - ob)));
+  sub.push({ id: 'open', label: 'Emotional intimacy', icon: '🫶', score: clamp(openM, 5, 98),
+    text: openM >= 70 ? `You let each other in: ${sa.open + sb.open} moments of real vulnerability. This is where deep bonds are built.` : openM >= 45 ? `There is honesty here, but one of you opens up more (${na}: ${sa.open}, ${nb}: ${sb.open}). The other may be holding back.` : `Feelings rarely make it into words (${sa.open + sb.open} vulnerable moments). A lot may be left unsaid between you.` });
+  // 3 care
+  const ca = prof[0].dims[2].score, cb = prof[1].dims[2].score, careM = Math.round((ca + cb) / 2 * 0.7 + (100 - Math.abs(ca - cb)) * 0.3);
+  sub.push({ id: 'care', label: 'Care & attention', icon: '🍲', score: clamp(careM, 5, 98),
+    text: `${sa.care + sb.care} caring check-ins ("did you eat?", "reached?", "take care"), and ${Math.round(100 * per(a.qAnswered + b.qAnswered, a.qAsked + b.qAsked))}% of questions got an answer within an hour. ` + (careM >= 70 ? 'You genuinely look after each other.' : careM >= 45 ? 'The care is there, just not always spoken.' : 'More small check-ins would make both of you feel more held.') });
+  // 4 affection
+  const aff = Math.round(0.6 * (prof[0].dims[1].score + prof[1].dims[1].score) / 2 + 0.4 * (100 - Math.abs(prof[0].dims[1].score - prof[1].dims[1].score)));
+  sub.push({ id: 'aff', label: 'Affection & romance', icon: '💞', score: clamp(aff, 5, 98),
+    text: `${na} sent ${a.love + sa.compliment} loving words and compliments, ${nb} sent ${b.love + sb.compliment}. ` + (aff >= 70 ? 'The love here is spoken, not just felt.' : aff >= 45 ? 'Affection flows, a little unevenly.' : 'Love is rarely said out loud in this chat.') });
+  // 5 conflict & repair
+  const F = G.fights, repaired = F.filter(f => f.repairBy != null), fastRep = repaired.filter(f => f.repairAfter < 6 * HOUR).length;
+  let conf;
+  if (!F.length) conf = 82; else conf = Math.round(40 + 45 * per(repaired.length, F.length) + 13 * per(fastRep, F.length) - Math.min(15, F.length / Math.max(1, A.span / 30) * 5));
+  const sorryBy = sa.repairsFirst === sb.repairsFirst ? null : sa.repairsFirst > sb.repairsFirst ? na : nb;
+  sub.push({ id: 'conflict', label: 'Conflict & repair', icon: '🩹', score: clamp(conf, 5, 98),
+    text: !F.length ? 'No real fights detected in your chat. Either you are very at peace, or you fight in person.' : `${F.length} fight${F.length > 1 ? 's' : ''} detected; ${repaired.length} ended with someone reaching out to make up` + (sorryBy ? `, usually ${sorryBy}.` : '.') + (conf >= 70 ? ' You fight, but you always find your way back.' : conf >= 45 ? ' Some fights linger longer than they should.' : ' Several fights were never clearly resolved on chat.') });
+  // 6 depth
+  const depth = Math.round(0.4 * scale(per(a.longMsgs + b.longMsgs, a.text + b.text) * 100, 0.5, 8) + 0.3 * scale(perText(a.q + b.q, { text: a.text + b.text }), 3, 20) + 0.3 * scale(perText(sa.open + sb.open, { text: a.text + b.text }), 0, 5));
+  sub.push({ id: 'depth', label: 'Depth of conversation', icon: '🌊', score: clamp(depth, 5, 98),
+    text: `${a.longMsgs + b.longMsgs} long, heartfelt messages and ${a.q + b.q} questions. ` + (depth >= 65 ? 'You talk about things that matter, not just the day.' : depth >= 40 ? 'A mix of real talk and small talk.' : 'Most of the chat stays on the surface. Ask the questions you actually want answers to.') });
+  // 7 reliability
+  const ghostN = sa.ghosted + sb.ghosted;
+  let rel = 70;
+  if (a.medReply != null && b.medReply != null) rel = Math.round(0.4 * 100 * Math.min(a.medReply, b.medReply) / Math.max(a.medReply, b.medReply) + 0.6 * scale(-Math.log10(Math.max((a.medReply + b.medReply) / 2, 5000) / 1000), -Math.log10(6 * 3600), -Math.log10(120)));
+  rel = clamp(rel - Math.min(35, ghostN * per(100, Math.max(60, A.span)) * 4), 5, 98);
+  sub.push({ id: 'rel', label: 'Reliability', icon: '🤝', score: Math.round(rel),
+    text: `${na} replies in ~${fmtDur(a.medReply)}, ${nb} in ~${fmtDur(b.medReply)}. ` + (ghostN ? `${ghostN} time${ghostN > 1 ? 's' : ''} someone went silent for 3+ days.` : 'No one ever went missing for days.') });
+  // 8 future
+  const fut = scale(per100(sa.future + sb.future, { msgs: a.msgs + b.msgs }), 1, 14);
+  sub.push({ id: 'future', label: 'Shared future', icon: '🌅', score: fut,
+    text: `"We", "us", "together", plans and someday: ${sa.future + sb.future} times. ` + (fut >= 65 ? 'You talk like a team with a future.' : fut >= 40 ? 'Some talk of "us", but the future is mostly unspoken.' : 'You rarely talk about a shared future. Is it unsaid, or undecided?') });
+  // 9 fun
+  const laughsBack = (a.laughAtOther + b.laughAtOther) / Math.max(1, a.text + b.text) * 100;
+  const fun = Math.round(0.6 * scale(laughsBack, 0.5, 10) + 0.4 * (100 - Math.min(100, Math.abs(perText(a.laugh, a) - perText(b.laugh, b)) * 6)));
+  sub.push({ id: 'fun', label: 'Fun & friendship', icon: '😂', score: clamp(fun, 5, 98),
+    text: `${a.laughAtOther + b.laughAtOther} times one of you laughed right after the other's message. ` + (fun >= 65 ? 'You are also genuinely good friends.' : 'Humour runs on slightly different channels.') });
+  // 10 momentum
+  const tr = G.trend, mom = !tr ? 65 : tr.label === 'Heating up' ? 92 : tr.label === 'Steady' ? 78 : tr.label === 'Slowing a little' ? 55 : 32;
+  sub.push({ id: 'momentum', label: 'Momentum', icon: '📈', score: mom,
+    text: !tr ? 'Still early days: not enough history yet to see where this is heading.' : tr.label === 'Heating up' ? `Your chat is heating up: ${Math.round((tr.ratio - 1) * 100)}% more messages in the last 2 months than the 2 before.` : tr.label === 'Steady' ? 'Steady and consistent over recent months.' : `Your chat is ${tr.label.toLowerCase()}: ${Math.round((1 - tr.ratio) * 100)}% fewer messages in the last 2 months than the 2 before. Busy lives, or drifting?` });
+  const W = { invest: 1.5, open: 1.3, care: 1.2, aff: 1.2, conflict: 1.1, depth: 1, rel: 1.1, future: 1, fun: 0.8, momentum: 1 };
+  const overall = Math.round(sub.reduce((s, x) => s + x.score * W[x.id], 0) / sub.reduce((s, x) => s + W[x.id], 0));
+  const verdict = overall >= 85 ? ['Rare & deep', 'What you have is uncommon. You show up for each other in the ways that actually matter.']
+    : overall >= 72 ? ['Strong connection', 'There is real love and effort here, with only a few gaps to take care of.']
+      : overall >= 58 ? ['Real, but unfinished', 'The feeling is there, but some things are uneven or unsaid. This can grow, if both of you choose it.']
+        : ['Out of sync', 'You care, but in very different ways. Without understanding each other\'s style, this can quietly hurt.'];
+  // situationship meter
+  const intimacy = (scale(per100(a.love + b.love + a.hearts / 2 + b.hearts / 2, { msgs: a.msgs + b.msgs }), 0, 10) + scale(per100(a.night + b.night, { msgs: a.msgs + b.msgs }), 2, 30)) / 2;
+  const commit = (fut + careM + (100 - scale(ghostN * per(100, Math.max(60, A.span)), 0, 8)) + mom) / 4;
+  const situ = Math.round(clamp(45 + 0.9 * (intimacy - commit), 4, 96));
+  const situLabel = situ >= 62 ? ['Situationship alert', 'Lots of late-night closeness and affection, but little "us", future talk or steady commitment. The feelings are real; the label is missing.']
+    : situ >= 40 ? ['Somewhere in between', 'Part relationship, part question mark. Some signs of commitment, some of "let\'s not define this".']
+      : ['Real relationship energy', 'This reads like two people who are in it together: care, consistency and a shared "we".'];
+  // dating signals
+  const sig = [];
+  const ghostBy = sa.ghosted === sb.ghosted ? null : sa.ghosted > sb.ghosted ? 0 : 1;
+  if (ghostN) {
+    const g = G.ghosts.reduce((x, y) => y.gap > x.gap ? y : x);
+    sig.push({ id: 'ghost', icon: '👻', name: 'Ghosting', level: ghostN * per(100, Math.max(60, A.span)) >= 3 ? 'high' : 'some', who: ghostBy == null ? 'Both of you' : A.names[ghostBy].split(' ')[0],
+      text: `${ghostN} time${ghostN > 1 ? 's' : ''} a message was left hanging for 3+ days (${na}: ${sa.ghosted}, ${nb}: ${sb.ghosted}). The longest silence: ${fmtDur(g.gap)} after ${A.names[g.waited].split(' ')[0]}'s message on ${new Date(g.t).toDateString().slice(4)}.` });
+  } else sig.push({ id: 'ghost', icon: '👻', name: 'Ghosting', level: 'none', who: '', text: 'No ghosting at all. Nobody ever left the other hanging for days.' });
+  const zb = sa.zombie + sb.zombie;
+  if (zb) sig.push({ id: 'zombie', icon: '🧟', name: 'Zombie-ing', level: 'some', who: sa.zombie >= sb.zombie ? na : nb, text: `${zb} time${zb > 1 ? 's' : ''} the person who went silent came back as if nothing happened.` });
+  [0, 1].forEach(i => {
+    const p = A.people[i], s = G.S[i], o = A.people[1 - i];
+    const dryP = perText(p.dry, p), startShare = per(p.starts, p.starts + o.starts);
+    if (dryP >= 22 && startShare < 0.38 && (p.medReply || 0) > 20 * 60e3) sig.push({ id: 'bread', icon: '🍞', name: 'Breadcrumbing vibes', level: 'some', who: p.name.split(' ')[0], text: `${p.name.split(' ')[0]} keeps the chat alive with short replies (${Math.round(dryP)}% are "ok/hmm"), rarely starts conversations and replies slowly: enough to stay, not enough to commit.` });
+  });
+  if (G.loveBomb) sig.push({ id: 'bomb', icon: '💣', name: 'Love-bombing pattern', level: 'some', who: '', text: `The first month was ${Math.round(G.early * 100)}% affection, later it settled to ${Math.round(G.later * 100)}%. Intense beginnings that cool down can be a honeymoon phase, or a love-bombing pattern.` });
+  else if (G.firstMonth > 50) sig.push({ id: 'honey', icon: '🍯', name: 'Honeymoon phase', level: 'none', who: '', text: G.later >= G.early * 0.8 ? 'Your affection today is as strong as in your first month. The honeymoon never really ended.' : `Affection has naturally settled since the first month (${Math.round(G.early * 100)}% → ${Math.round(G.later * 100)}% of messages).` });
+  const hc = G.hotCold.map((v, i) => [v, i]).sort((x, y) => y[0] - x[0])[0];
+  if (hc[0] > 0.55) sig.push({ id: 'hotcold', icon: '🎢', name: 'Hot & cold', level: 'some', who: A.names[hc[1]].split(' ')[0], text: `${A.names[hc[1]].split(' ')[0]}'s texting swings a lot from month to month: very present, then distant, then back.` });
+  [0, 1].forEach(i => { const p = A.people[i], s = G.S[i]; if (perText(s.anxious, p) >= 2.5 || per100(p.doubles, p) >= 6 || per(p.selfFollow, p.msgs) >= 0.6) sig.push({ id: 'double', icon: '📨', name: 'Double texting & "hello??"', level: 'some', who: p.name.split(' ')[0], text: `${p.name.split(' ')[0]} often sends message after message before getting a reply (${Math.round(100 * per(p.selfFollow, p.msgs))}% of their texts)` + (s.anxious ? ` and sent ${s.anxious} "hello?", "reply?" or "are you mad?" messages` : '') + ': a sign of someone who needs reassurance.' }); });
+  // flags
+  const green = [], red = [];
+  if (invest >= 75) green.push(['Equal effort', `Messages ${Math.round(a.share * 100)}/${Math.round(b.share * 100)}, conversation starts ${a.starts}/${b.starts}.`]);
+  else if (invest < 60) red.push(['One-sided effort', `${more} carries ${Math.max(invA, 100 - invA)}% of the effort.`]);
+  if (sa.care + sb.care >= Math.max(8, A.span / 10)) green.push(['They check on each other', `${sa.care + sb.care} "did you eat / reached home / take care" moments.`]);
+  if (per(a.qAnswered + b.qAnswered, a.qAsked + b.qAsked) >= 0.8) green.push(['Questions get answered', `${Math.round(100 * per(a.qAnswered + b.qAnswered, a.qAsked + b.qAsked))}% answered within an hour.`]);
+  if (repaired.length && repaired.length >= F.length * 0.7) green.push(['Fights get repaired', `${repaired.length} of ${F.length} fights ended with someone reaching out.`]);
+  else if (F.length >= 2 && repaired.length < F.length * 0.5) red.push(['Unresolved fights', `${F.length - repaired.length} fights never clearly made up on chat.`]);
+  if (a.gm + b.gm + a.gn + b.gn >= A.span * 0.4) green.push(['Daily rituals', `${a.gm + b.gm} good mornings and ${a.gn + b.gn} good nights.`]);
+  if (sa.future + sb.future >= (a.msgs + b.msgs) * 0.06) green.push(['Talks about "us"', `${sa.future + sb.future} mentions of we, us, plans and the future.`]);
+  if (sa.compliment + sb.compliment >= 10) green.push(['Compliments flow', `${sa.compliment + sb.compliment} compliments exchanged.`]);
+  if (ghostN >= 3 && ghostN * per(100, Math.max(60, A.span)) >= 1.2) red.push(['Ghosting', `${ghostN} times someone went silent for 3+ days${ghostBy != null ? ', mostly ' + A.names[ghostBy].split(' ')[0] : ''}.`]);
+  if (tr && tr.label === 'Cooling down') red.push(['Cooling down', `${Math.round((1 - tr.ratio) * 100)}% fewer messages in the last 2 months.`]);
+  if (tr && tr.label === 'Heating up') green.push(['Growing closer', `${Math.round((tr.ratio - 1) * 100)}% more messages lately.`]);
+  sig.filter(x => ['bread', 'bomb', 'hotcold'].includes(x.id)).forEach(x => red.push([x.name, x.text]));
+  [0, 1].forEach(i => { const p = A.people[i]; if (perText(p.dry, p) >= 25) red.push(['Dry replies', `${Math.round(perText(p.dry, p))}% of ${p.name.split(' ')[0]}'s replies are "ok", "hmm" or "k".`]); });
+  if (prof.every(p => p.attach.type === 'Secure')) green.push(['Secure texting styles', 'Neither of you plays games with replies.']);
+  // story chapters
+  const months = A.months, peak = months.reduce((x, y) => (y.counts[0] + y.counts[1]) > (x.counts[0] + x.counts[1]) ? y : x, months[0]);
+  const fm = months[0], who0 = fm.counts[0] >= fm.counts[1] ? na : nb;
+  const chapters = [
+    ['🌱', 'The beginning', `It started on ${new Date(A.start).toDateString().slice(4)} with ${A.names[A.first.s].split(' ')[0]} saying "${A.first.text.slice(0, 60)}". In the first month, ${who0} did more of the talking.`],
+    ['🔥', 'The peak', `${new Date(peak.k + '-15').toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })} was your closest month: ${peak.counts[0] + peak.counts[1]} messages.`],
+    ['🕰️', 'Where you are now', !tr ? 'You are still writing the early chapters of this story.' : tr.label === 'Heating up' ? 'Right now, you are closer than ever. The story is still rising.' : tr.label === 'Steady' ? 'Today, things are steady: settled into a rhythm that feels like home.' : 'Lately, the messages have slowed. Every story has quiet chapters, but this one deserves attention.']
+  ];
+  const sorted = [...sub].sort((x, y) => y.score - x.score);
+  const TIPS = { invest: 'The one who texts less: start the next three conversations. Effort is noticed.', open: 'Share one real feeling this week, not just updates about your day.', care: 'Small check-ins ("reached?", "did you eat?") make people feel held.', aff: 'Say the loving thing you think but don\'t type. It lands more than you know.', conflict: 'After a fight, the first "I\'m sorry, I love you" matters more than who was right.', depth: 'Ask one deep question tonight: "What\'s been on your mind lately?"', rel: 'If you\'re busy, a 3-word "busy, text soon" prevents overthinking.', future: 'Talk about one plan together, even a small trip. Futures are built in small plans.', fun: 'Send a meme or inside joke when you think of them.', momentum: 'Bring back an old ritual: a good-night text, a weekly call.' };
+  const out = { profiles: prof, sub, overall, verdict, situ, situLabel, signals: sig, green, red, chapters, fights: F, fightStats: { total: F.length, repaired: repaired.length, sorryBy, avgRepair: repaired.length ? repaired.reduce((s, f) => s + f.repairAfter, 0) / repaired.length : null, started: [sa.conflictsStarted, sb.conflictsStarted], repairs: [sa.repairsFirst, sb.repairsFirst] },
+    ghostN, trend: tr, investA: invA, strengths: sorted.slice(0, 3), growth: sorted.slice(-3).reverse().map(s => ({ ...s, tip: TIPS[s.id] })) };
+  A._deep = out;
+  return out;
+}
+
+function hourLabel(h) { const ap = h < 12 ? 'am' : 'pm'; const x = h % 12 || 12; return x + ' ' + ap; }
+
+/* ---------------- Group fun ---------------- */
+const AWARDS = [
+  { id: 'chatter', name: 'The Chatterbox', icon: '🗣️', score: p => p.msgs, line: (p, A) => `${p.msgs} messages, ${Math.round(p.share * 100)}% of the whole group.`, minMsgs: 0 },
+  { id: 'ghost', name: 'The Ghost', icon: '👻', score: p => -p.msgs, line: p => `Only ${p.msgs} messages. Reads everything, says nothing.`, minMsgs: 0 },
+  { id: 'night', name: 'The Night Owl', icon: '🦉', score: p => per100(p.night, p), line: p => `${Math.round(per100(p.night, p))}% of their messages after 11 pm.` },
+  { id: 'early', name: 'The Early Bird', icon: '🐓', score: p => per100(p.morning, p), line: p => `${Math.round(per100(p.morning, p))}% of texts before 9 am. Who hurt them?` },
+  { id: 'meme', name: 'The Meme Dealer', icon: '🃏', score: p => p.media, line: p => `Shared ${p.media} photos, stickers & videos.` , minMsgs: 0 },
+  { id: 'emoji', name: 'The Emoji Monarch', icon: '👑', score: p => perText(p.emojis, p), line: p => `${Math.round(perText(p.emojis, p))} emojis per 100 messages.` },
+  { id: 'essay', name: 'The Essayist', icon: '📜', score: p => p.avgWords, line: p => `${p.avgWords.toFixed(1)} words per message. Every text is a TED talk.` },
+  { id: 'oneword', name: 'The One-Word Wonder', icon: '😶', score: p => perText(p.short, p), line: p => `${Math.round(perText(p.short, p))}% of their texts are one or two words.` },
+  { id: 'q', name: 'The Question Master', icon: '❓', score: p => perText(p.q, p), line: p => `Asked ${p.q} questions. Always needs the details.` },
+  { id: 'speed', name: 'The Speed Demon', icon: '⚡', score: p => p.medReply == null ? -1e12 : -p.medReply, line: p => `Median reply time: ${fmtDur(p.medReply)}.` },
+  { id: 'starter', name: 'The Hype Starter', icon: '🔥', score: p => p.starts, line: p => `Revived the group ${p.starts} times after it went quiet.`, minMsgs: 0 },
+  { id: 'killer', name: 'The Conversation Killer', icon: '🪦', score: p => per100(p.ends, p), line: p => `Sent the last message before silence ${p.ends} times.` },
+  { id: 'laugh', name: 'The Laugh Track', icon: '🤣', score: p => perText(p.laugh, p), line: p => `Laughed ${p.laugh} times. Best audience in the group.` },
+  { id: 'planner', name: 'The Planner', icon: '🗓️', score: p => perText(p.plan, p), line: p => `${p.plan} messages about plans. Holds this group together.` },
+  { id: 'voice', name: 'The Podcaster', icon: '🎙️', score: p => p.mediaKinds.voice || 0, line: p => `${p.mediaKinds.voice || 0} voice notes. Should start a podcast.`, minMsgs: 0 },
+  { id: 'deleter', name: 'The Mystery Deleter', icon: '🕵️', score: p => p.deleted, line: p => `Deleted ${p.deleted} messages. Suspicious.`, minMsgs: 0 },
+  { id: 'gm', name: 'The Good Morning Uncle', icon: '🌄', score: p => p.gm, line: p => `${p.gm} "good morning" messages. Wholesome.`, minMsgs: 0 },
+  { id: 'sorry', name: 'The Apologiser', icon: '🙏', score: p => p.sorry, line: p => `Said sorry ${p.sorry} times.`, minMsgs: 0 }
+];
+
+const ROLE = {
+  chatter: 'The Main Character', ghost: 'The Silent Observer', night: 'The 2 AM Philosopher', early: 'The Morning Motivator', meme: 'The Entertainment Department',
+  emoji: 'The Vibe Curator', essay: 'The Overthinker', oneword: 'The Man of Few Words', q: 'The Group Journalist', speed: 'The Always-Online One',
+  starter: 'The Group Revivalist', killer: 'The Plot Twist', laugh: 'The Hype Person', planner: 'The Group Mom', voice: 'The Radio Jockey',
+  deleter: 'The Mystery Box', gm: 'The Wholesome One', sorry: 'The Peacemaker'
+};
+
+function groupFun(A) {
+  const P = A.people;
+  const active = P.filter(p => p.msgs >= Math.max(15, A.total * 0.01));
+  const won = {}, byPerson = P.map(() => []), awards = [];
+  for (const aw of AWARDS) {
+    const pool = (aw.minMsgs === 0 ? P : active).filter(p => !(aw.id === 'ghost' && p === P[0]));
+    if (!pool.length) continue;
+    const ranked = [...pool].sort((x, y) => aw.score(y) - aw.score(x));
+    const cap = Math.max(2, Math.ceil(AWARDS.length / P.length));
+    let winner = ranked.find(p => (won[p.name] || 0) < cap) || ranked[0];
+    const top = aw.score(ranked[0]);
+    if (top > 0 && aw.score(winner) < 0.6 * top) winner = ranked[0];
+    if (aw.id !== 'ghost' && aw.id !== 'speed' && aw.score(winner) <= 0) continue;
+    if (aw.id === 'q' && winner.q < 3) continue;
+    const pi = P.indexOf(winner);
+    won[winner.name] = (won[winner.name] || 0) + 1;
+    const item = { id: aw.id, name: aw.name, icon: aw.icon, who: winner.name, line: aw.line(winner, A) };
+    awards.push(item); byPerson[pi].push(item);
+  }
+  // pair: who replies to whom
+  const pairs = Object.entries(A.pairs).map(([k, n]) => { const [x, y] = k.split('>').map(Number); return { x, y, n }; });
+  const duo = {};
+  for (const p of pairs) { const key = Math.min(p.x, p.y) + '-' + Math.max(p.x, p.y); duo[key] = (duo[key] || 0) + p.n; }
+  const bestDuos = Object.entries(duo).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => { const [x, y] = k.split('-').map(Number); return { a: P[x].name, b: P[y].name, n }; });
+  const roles = P.map((p, i) => ({ name: p.name, role: byPerson[i][0] ? ROLE[byPerson[i][0].id] : 'The Supporting Cast', msgs: p.msgs, share: p.share }));
+  const laughRate = P.reduce((s, p) => s + p.laugh, 0) / Math.max(1, P.reduce((s, p) => s + p.text, 0)) * 100;
+  const nightRate = P.reduce((s, p) => s + p.night, 0) / A.total * 100;
+  const mediaRate = P.reduce((s, p) => s + p.media, 0) / A.total * 100;
+  const planRate = P.reduce((s, p) => s + p.plan, 0) / A.total * 100;
+  const vibe = laughRate > 12 ? ['Comedy Club', 'This group runs on jokes and chaos.'] : mediaRate > 20 ? ['Meme Factory', 'More memes than words. Peak entertainment.'] : nightRate > 18 ? ['Midnight Society', 'This group truly wakes up after 11 pm.'] : planRate > 6 ? ['The Planning Committee', 'Always making plans (some even happen).'] : ['The Chill Lounge', 'Steady, friendly and always there.'];
+  return { awards, roles, bestDuos, vibe };
+}
+
+const api = { parseChat, analyze, funDuo, deepDuo, groupFun, fmtDur, hourLabel, DIMS, per100, perText };
+if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.CK = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* Truly Compatible? sample chats (made-up people) so visitors can try it without uploading. */
+(function (root) {
+'use strict';
+function rng(seed) { return () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }; }
+const pad = n => String(n).padStart(2, '0');
+function stamp(d) { let h = d.getHours(); const ap = h < 12 ? 'am' : 'pm'; h = h % 12 || 12; return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${String(d.getFullYear()).slice(2)}, ${h}:${pad(d.getMinutes())} ${ap}`; }
+
+const DUO = {
+  A: ['Good morning ☀️', 'Kya kar rahi ho?', 'Haha that\'s so funny 😂', 'I miss you yaar', 'Kal milte hai?', 'Office was so hectic today, I\'m tired', 'Did you eat?', 'Love you ❤️', 'Hmm', 'Ok', 'Send pic', 'Wait I\'ll call you', 'You looked so cute today 🥰', 'Let\'s plan a trip this weekend?', 'Sorry I was in a meeting', 'Hahaha 🤣', 'Good night, sweet dreams 😘', 'What are you doing tomorrow?', 'Coffee at 6?', 'That movie was amazing', 'Ugh my boss is so annoying', 'Proud of you!! 🥳', '<Media omitted>', 'Reached home?', 'We should go to Goa together someday', 'I honestly feel so lucky to have you, I was having such a bad week and talking to you just made everything feel lighter, thank you for always being there for me', 'Let\'s plan something for your birthday', 'Did you take your medicine?'],
+  B: ['Good morning 😊', 'Nothing much, just thinking about you', 'Lol', 'Miss you more 💕', 'Yes!! Kal 7 baje?', 'Aww take rest okay', 'Yes ate dal rice, you?', 'Love you too ❤️❤️', 'Hahaha 😂😂', 'Okayy', 'Wait sending', 'I was so nervous before the presentation but it went really well, everyone liked it and my manager said great work', 'Thank you jaan 🥰', 'Trip!! Lonavala?', 'It\'s okay 😊', 'You\'re so dramatic 🤣', 'Good night ❤️ sweet dreams', 'Why?', 'Done ☕', 'I cried in the end 😭', 'Ignore him, you\'re the best', '<Media omitted>', 'Home now', 'Kya hua?', 'Hehe', 'Our first trip together will be the best', 'I was scared to tell you this but I really care about you a lot and sometimes I overthink when you don\'t reply, I know you are busy, I just wanted you to know', 'Take care okay', 'You\'re so sweet']
+};
+const GROUP = {
+  names: ['Rohan', 'Sneha', 'Aditya', 'Priya', 'Kunal'],
+  lines: [
+    ['Bhai aaj ka plan kya hai?', 'Kal match dekhne chalein?', 'Who\'s coming for the trip?', 'Booking kar diya', 'Kitne baje milte?', 'Let\'s go Goa in December'],
+    ['Hahahaha 😂😂', 'Guys I\'m so done 🤣', 'Lmao', 'I can\'t stop laughing 😂', 'Stoppp 😭😂', 'Ded 💀'],
+    ['<Media omitted>', '<Media omitted>', 'Lol', 'Check this meme', '<Media omitted>', 'This is literally you Rohan'],
+    ['Good morning everyone 🌸', 'Did everyone reach home safely?', 'Guys please be on time this time', 'Who has the bill?', 'Sorry guys', 'Kya hua?'],
+    ['Ok', 'Hmm', 'k', 'Ya', 'Coming', 'Nice']
+  ],
+  weight: [1.4, 1.2, 1, 0.9, 0.35]
+};
+
+function makeDuo() {
+  const r = rng(42), out = [];
+  let t = new Date(2025, 2, 3, 9, 12).getTime();
+  const end = new Date(2025, 11, 10).getTime();
+  let who = 0;
+  while (t < end) {
+    const d = new Date(t), h = d.getHours();
+    const n = 3 + Math.floor(r() * 18);
+    for (let i = 0; i < n; i++) {
+      if (r() < 0.72) who = 1 - who; // turn-taking
+      const pool = who ? DUO.B : DUO.A;
+      out.push(`${stamp(new Date(t))} - ${who ? 'Meera' : 'Aarav'}: ${pool[Math.floor(r() * pool.length)]}`);
+      t += (who ? 20e3 : 60e3) + r() * (who ? 4 : 9) * 60e3;
+    }
+    const gap = (h >= 23 || h < 6) ? 7 + r() * 3 : 1.5 + r() * (r() < 0.15 ? 20 : 7);
+    t += gap * 3600e3;
+    if (r() < 0.012) t += 3.2 * 86400e3;
+    if (r() < 0.02) { // a small fight and a make-up
+      const F = [['Aarav', 'You never reply when I need you'], ['Meera', 'Seriously? I was in class'], ['Aarav', 'Whatever, leave it'], ['Meera', 'Ok fine 🙄'], ['Aarav', 'Mood off yaar']];
+      for (const [w, x] of F) { out.push(`${stamp(new Date(t))} - ${w}: ${x}`); t += 3 * 60e3 + r() * 6e5; }
+      t += (1 + r() * 5) * 3600e3;
+      const who = r() < 0.6 ? 'Meera' : 'Aarav';
+      out.push(`${stamp(new Date(t))} - ${who}: I'm sorry, I didn't mean it 🥺`); t += 5 * 60e3;
+      out.push(`${stamp(new Date(t))} - ${who === 'Meera' ? 'Aarav' : 'Meera'}: Sorry too. Love you ❤️`); t += 2 * 3600e3;
+    }
+  }
+  return out.join('\n');
+}
+
+function makeGroup() {
+  const r = rng(7), out = [];
+  let t = new Date(2025, 5, 1, 19, 0).getTime();
+  const end = new Date(2025, 11, 5).getTime();
+  const W = GROUP.weight, tot = W.reduce((a, b) => a + b, 0);
+  while (t < end) {
+    const n = 4 + Math.floor(r() * 25);
+    for (let i = 0; i < n; i++) {
+      let x = r() * tot, k = 0; while (x > W[k]) { x -= W[k]; k++; }
+      const ln = GROUP.lines[k];
+      out.push(`${stamp(new Date(t))} - ${GROUP.names[k]}: ${ln[Math.floor(r() * ln.length)]}`);
+      t += 15e3 + r() * 5 * 60e3;
+    }
+    t += (3 + r() * 20) * 3600e3;
+  }
+  return out.join('\n');
+}
+
+const api = { makeDuo, makeGroup };
+if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.CKSamples = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+'use strict';
+const CFG = window.CK_CONFIG;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nf = n => Math.round(n).toLocaleString('en-IN');
+const pct = x => Math.round(x * 100) + '%';
+const dfmt = t => new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+document.querySelectorAll('.price').forEach(e => e.textContent = CFG.price);
+let STATE = null;
+
+function osTab(i) { document.querySelectorAll('#ostabs button').forEach((b, j) => b.classList.toggle('on', i === j)); $('#os0').classList.toggle('hidden', i !== 0); $('#os1').classList.toggle('hidden', i !== 1); }
+function showErr(m) { const e = $('#err'); e.textContent = m; e.style.display = 'block'; }
+function goHome() { $('#result').classList.add('hidden'); $('#home').classList.remove('hidden'); $('#loading').style.display = 'none'; window.scrollTo(0, 0); }
+
+$('#file').addEventListener('change', async ev => {
+  const f = ev.target.files[0]; ev.target.value = '';
+  if (!f) return;
+  $('#err').style.display = 'none';
+  try {
+    let text;
+    if (/\.zip$/i.test(f.name) || f.type.includes('zip')) {
+      if (!window.JSZip) throw new Error('Could not open the .zip file (check your internet connection once, then try again).');
+      const z = await JSZip.loadAsync(f);
+      const txts = Object.values(z.files).filter(x => !x.dir && /\.txt$/i.test(x.name));
+      if (!txts.length) throw new Error('No chat .txt file found inside this .zip.');
+      txts.sort((a, b) => (/_chat\.txt$/i.test(b.name) ? 1 : 0) - (/_chat\.txt$/i.test(a.name) ? 1 : 0));
+      text = await txts[0].async('string');
+    } else text = await f.text();
+    run(text);
+  } catch (e) { showErr(e.message || String(e)); }
+});
+
+function runSample(kind) { run(kind === 'duo' ? CKSamples.makeDuo() : CKSamples.makeGroup(), true); }
+
+function run(text, sample) {
+  $('#home').classList.add('hidden'); $('#loading').style.display = 'block'; window.scrollTo(0, 0);
+  setTimeout(() => {
+    try {
+      const A = CK.analyze(CK.parseChat(text));
+      STATE = { A, sample: !!sample };
+      $('#loading').style.display = 'none';
+      if (A.isGroup) renderGroup(); else renderDuo('fun');
+      $('#result').classList.remove('hidden'); window.scrollTo(0, 0);
+    } catch (e) { goHome(); showErr(e.message || String(e)); }
+  }, 60);
+}
+
+/* ---------- helpers ---------- */
+function split(a, b, la, lb) {
+  const t = a + b || 1, pa = Math.round(100 * a / t);
+  return `<div class="split"><div class="ca" style="width:${pa}%"></div><div class="cb" style="width:${100 - pa}%"></div></div><div class="legend"><span class="ta">${esc(la)} · ${pa}%</span><span class="tb">${100 - pa}% · ${esc(lb)}</span></div>`;
+}
+function bar(v) { return `<div class="bar"><i style="width:${Math.max(3, Math.min(100, v))}%"></i></div>`; }
+function ring(v, label, hide) {
+  const r = 70, c = 2 * Math.PI * r, off = c * (1 - v / 100);
+  return `<svg class="ring" viewBox="0 0 170 170"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff4f8b"/><stop offset="1" stop-color="#ffb547"/></linearGradient></defs><circle cx="85" cy="85" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14"/><circle cx="85" cy="85" r="${r}" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 85 85)"/><filter id="bl"><feGaussianBlur stdDeviation="7"/></filter><text x="85" y="92" text-anchor="middle" fill="#fff" font-size="40" font-weight="900" font-family="system-ui"${hide ? ' filter="url(#bl)"' : ''}>${label}</text></svg>`;
+}
+function hoursChart(people) {
+  const max = Math.max(1, ...people[0].hours.map((v, i) => v + people[1].hours[i]));
+  let h = '<div class="hours">';
+  for (let i = 0; i < 24; i++) h += `<div><i class="cb" style="height:${100 * people[1].hours[i] / max}%"></i><i class="ca" style="height:${100 * people[0].hours[i] / max}%"></i></div>`;
+  return h + '</div><div class="hlab"><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span><span>11pm</span></div>';
+}
+function first(n) { return String(n).split(' ')[0]; }
+function isUnlocked() {
+  if (STATE && STATE.sample) return true;
+  try { return sessionStorage.getItem('ck_unlocked') === '1'; } catch (e) { return !!window.__ckUnlocked; }
+}
+function tryCode() {
+  const v = ($('#code').value || '').trim().toUpperCase();
+  if (CFG.unlockCodes.map(c => c.toUpperCase()).includes(v)) {
+    try { sessionStorage.setItem('ck_unlocked', '1'); } catch (e) { window.__ckUnlocked = true; }
+    renderDuo('deep');
+  } else { $('#codeErr').style.display = 'block'; }
+}
+
+/* ---------- Duo ---------- */
+function renderDuo(tab) {
+  const { A } = STATE, [a, b] = A.people, F = CK.funDuo(A);
+  const na = first(a.name), nb = first(b.name);
+  let h = `<div class="tabs"><button class="${tab === 'fun' ? 'on' : ''}" onclick="renderDuo('fun')">✨ Chat Wrapped</button><button class="${tab === 'deep' ? 'on' : ''}" onclick="renderDuo('deep')">💞 Deep Report ${isUnlocked() ? '' : '🔒'}</button></div>`;
+  if (STATE.sample) h += `<p class="small mut center" style="margin-top:6px">This is a made-up sample chat, so the deep report is open to preview.</p>`;
+  h += tab === 'fun' ? funHTML(A, F, na, nb) : deepHTML(A, na, nb);
+  h += `<button class="btn sec" style="margin-top:10px" onclick="goHome()">↩︎ Analyse another chat</button>`;
+  $('#result').innerHTML = h;
+  document.querySelectorAll('#result .card').forEach((c, i) => { c.classList.add('reveal'); c.style.animationDelay = (Math.min(i, 5) * 60) + 'ms'; });
+  window.scrollTo(0, 0);
+  if (tab === 'deep') drawQR();
+}
+
+function tease(icon, kicker, title, blurred, sub) {
+  return `<div class="card tease" onclick="renderDuo('deep')" role="button" tabindex="0"><div class="kicker">${icon} ${kicker} · <span class="lockchip">🔒 Locked</span></div>
+    <h3>${title}</h3>${blurred ? `<div class="blurline"><span class="blur">${blurred}</span></div>` : ''}<p class="small mut" style="margin-top:6px">${sub}</p><div class="tease-go">See it in your Deep Report →</div></div>`;
+}
+
+function funHTML(A, F, na, nb) {
+  const [a, b] = A.people, D = CK.deepDuo(A);
+  const pages = Math.max(1, Math.round(A.totalWords / 300));
+  const fa = a.fastest == null ? Infinity : a.fastest, fb = b.fastest == null ? Infinity : b.fastest;
+  const fastP = fa <= fb ? a : b;
+  const [ia, ib] = F.interest;
+  const lead = ia === ib ? null : ia > ib ? na : nb, other = lead === na ? nb : na;
+  const interestLine = !lead || Math.abs(ia - ib) < 6 ? 'Perfectly balanced. You\'re equally invested in each other. 🤝'
+    : Math.abs(ia - ib) < 16 ? `${lead} is a little more invested. ${other}, your move. 😏` : `${lead} is clearly more into this chat. Does ${other} feel the same?`;
+  const hearts = a.hearts + b.hearts;
+  const [pa, pb] = D.profiles, sameAttach = pa.attach.type === pb.attach.type;
+  const fs = D.fightStats;
+  let h = `
+  <div class="card glow center">
+    <div class="kicker">Your chat, wrapped</div>
+    <h2 style="font-size:28px"><span class="ta">${esc(na)}</span> &amp; <span class="tb">${esc(nb)}</span></h2>
+    <div class="big" style="margin-top:6px">${nf(A.total)}</div><div class="mut">messages in ${nf(A.span)} days</div>
+    <p style="margin-top:12px">${nf(A.activeDays)} days of choosing to reply. ${nf(A.totalWords)} words, about ${nf(pages)} pages of a book only the two of you have read. 📖</p>
+    <p class="small mut" style="margin-top:10px">Since ${dfmt(A.start)}</p>
+  </div>
+
+  <div class="card"><div class="kicker">Who reaches out first? 🔥</div>
+    <h3>${a.starts === b.starts ? 'A perfect tie. You both reach out equally.' : esc(a.starts > b.starts ? na : nb) + ' usually breaks the silence'}</h3>
+    ${split(a.starts, b.starts, na, nb)}
+    <p class="small mut" style="margin-top:8px">${nf(a.starts + b.starts)} times one of you texted first after hours of quiet. Being the one who reaches out says a lot.</p></div>
+
+  ${D.ghostN ? tease('👻', 'Ghosting check', `Someone went silent for 3+ days, ${D.ghostN} time${D.ghostN > 1 ? 's' : ''}.`, 'Left on read by ██████', 'See who left whom waiting, the longest silence, and who came back.')
+    : tease('🧠', 'Attachment styles', sameAttach ? 'You share the same attachment style.' : 'Your attachment styles don\'t match.', '██████ · ██████', 'How each of you handles closeness, distance and waiting for a reply.')}
+
+  <div class="card"><div class="kicker">Reply speed ⚡</div>
+    <div class="grid2"><div class="stat"><b class="ta">${CK.fmtDur(a.medReply)}</b><span>${esc(na)}'s usual reply</span></div><div class="stat"><b class="tb">${CK.fmtDur(b.medReply)}</b><span>${esc(nb)}'s usual reply</span></div></div>
+    <p class="small mut" style="margin-top:10px">Fastest reply ever: <b>${CK.fmtDur(Math.min(fa, fb))}</b> by ${esc(first(fastP.name))}. Some people reply fast because they're free. Some because it's you.</p></div>
+
+  ${D.ghostN ? tease('🧠', 'Attachment styles', sameAttach ? 'You share the same attachment style.' : 'Your attachment styles don\'t match.', `${esc(na)}: ██████ · ${esc(nb)}: ██████`, sameAttach ? 'What it says about how you both handle closeness and distance.' : 'One of you needs more reassurance than the other. Find out who, and what they need.') : ''}
+
+  <div class="card glow"><div class="kicker">Who likes whom more? 💘</div>
+    <h3>${esc(interestLine)}</h3>
+    ${split(ia, ib, na, nb)}
+    <p class="small mut" style="margin-top:8px">Based on who starts chats, replies faster, writes more, asks more and sends more love.</p></div>
+
+  ${tease('💭', 'Relationship or situationship?', 'Your situationship meter is ready.', `Situationship meter: ${D.situ}% · ${esc(D.situLabel[0])}`, 'Is this heading somewhere, or are you both avoiding the label? Your chat has an answer.')}
+
+  <div class="card"><div class="kicker">When you talk 🌙</div>
+    <h3>Your hour: ${CK.hourLabel(A.busiestHour)}</h3>
+    ${hoursChart([a, b])}
+    <div class="grid2" style="margin-top:12px"><div class="stat"><b class="ta">${pct(a.night / a.msgs)}</b><span>of ${esc(na)}'s texts after 11 pm</span></div><div class="stat"><b class="tb">${pct(b.night / b.msgs)}</b><span>of ${esc(nb)}'s texts after 11 pm</span></div></div></div>
+
+  ${tease('🚩', 'Green flags & red flags', `We found ${D.green.length} green flag${D.green.length === 1 ? '' : 's'} 💚 and ${D.red.length} red flag${D.red.length === 1 ? '' : 's'} 🚩 in your chat.`, [...D.green.slice(0, 2).map(g => '💚 ' + esc(g[0])), ...D.red.slice(0, 2).map(r => '🚩 ' + esc(r[0]))].join('<br>') || '██████', D.red.length ? 'Some patterns are easy to miss when you are inside them.' : 'See what is quietly working between you.')}
+
+  <div class="card"><div class="kicker">Emoji fingerprint 🤩</div>
+    <p class="small mut">${esc(na)}</p><div class="emo">${a.topEmoji.map(e => e[0]).join('') || '—'}</div>
+    <p class="small mut" style="margin-top:8px">${esc(nb)}</p><div class="emo">${b.topEmoji.map(e => e[0]).join('') || '—'}</div>
+    <p class="small mut" style="margin-top:10px">${nf(hearts)} hearts sent: <span class="ta">${nf(a.hearts)}</span> by ${esc(na)}, <span class="tb">${nf(b.hearts)}</span> by ${esc(nb)}.</p></div>
+
+  ${fs.total ? tease('🩹', 'Fights & making up', `${fs.total} fight${fs.total > 1 ? 's' : ''} detected in your chat.`, `Usually says sorry first: ${fs.sorryBy ? '██████' : 'nobody'}`, 'Who starts them, who apologises first, and how long it takes you to make up.')
+    : tease('💌', 'Love languages', 'Your love languages are ready.', `${esc(na)}: ██████ · ${esc(nb)}: ██████`, 'How each of you shows love, and how you want to be loved back.')}
+
+  <div class="card"><div class="kicker">Words that are so you 🗝️</div>
+    <p class="small mut"><b class="ta">${esc(na)}</b></p><div class="chips">${a.signature.map(w => `<span class="chip">${esc(w[0])} <span class="mut">×${w[1]}</span></span>`).join('') || '<span class="mut small">Not enough words yet</span>'}</div>
+    <p class="small mut" style="margin-top:12px"><b class="tb">${esc(nb)}</b></p><div class="chips">${b.signature.map(w => `<span class="chip">${esc(w[0])} <span class="mut">×${w[1]}</span></span>`).join('') || '<span class="mut small">Not enough words yet</span>'}</div></div>
+
+  <div class="card"><div class="kicker">Your moments 📅</div>
+    <div class="grid2">
+      <div class="stat"><b>${A.streak.n} days</b><span>longest streak of talking every single day</span></div>
+      <div class="stat"><b>${nf(A.busiestDay.n)}</b><span>messages on ${dfmt(A.busiestDay.day + 'T12:00:00')}. What happened that day?</span></div>
+      <div class="stat"><b>${CK.fmtDur(A.maxGap.ms)}</b><span>your longest silence (${dfmt(A.maxGap.from)})</span></div>
+      <div class="stat"><b>${nf(a.deleted + b.deleted)}</b><span>messages deleted before they could be read 🕵️</span></div>
+    </div></div>
+
+  ${D.trend ? tease('📈', 'Where this is heading', 'Your chat has changed over the last 2 months.', `Your chat is ██████ lately`, 'Growing closer, or slowly drifting? See your story in chapters, from the first message to now.') : ''}
+
+  <div class="card"><div class="kicker">Your badges 🏅</div>
+    ${[0, 1].map(i => `<h3 class="${i ? 'tb' : 'ta'}" style="margin-top:${i ? 14 : 4}px">${esc(i ? nb : na)}</h3>` + (F.badges[i].length ? F.badges[i].map(x => `<div class="badge"><span class="ic">${x.icon}</span><div><b>${esc(x.name)}</b><div class="small mut">${esc(x.line)}</div></div></div>`).join('') : '<div class="small mut">The Balanced One: no extreme habits. 😇</div>')).join('')}
+  </div>
+
+  <div class="card center"><div class="kicker">Share it</div>
+    <p class="mut small" style="margin-bottom:12px">A story-sized image of your stats to post and tag each other.</p>
+    <button class="btn sec" onclick="shareFun()">📸 Get my share card</button></div>
+
+  <div class="card glow center final">
+    <div class="kicker">Your Deep Report is ready</div>
+    <h2>Are you truly compatible?</h2>
+    ${ring(D.overall, D.overall + '%', true)}
+    <p style="margin:4px 0 14px">Some things are easier to see from the outside. Your full report reads between the lines of every message:</p>
+    <div class="checks">
+      <div>💞 Your compatibility score across 10 areas</div>
+      <div>⚖️ Who is more invested, and by how much</div>
+      <div>💭 Relationship or situationship: your meter</div>
+      ${D.ghostN ? `<div>👻 ${D.ghostN} ghosting moment${D.ghostN > 1 ? 's' : ''}: who and when</div>` : '<div>👻 Ghosting, breadcrumbing &amp; love-bombing check</div>'}
+      <div>🚩 ${D.red.length} red flag${D.red.length === 1 ? '' : 's'} &amp; 💚 ${D.green.length} green flag${D.green.length === 1 ? '' : 's'}</div>
+      <div>🧠 Both your attachment styles &amp; love languages</div>
+      ${fs.total ? `<div>🩹 ${fs.total} fight${fs.total > 1 ? 's' : ''}: who says sorry first</div>` : ''}
+      <div>📖 Your story in 3 chapters, and where it's heading</div>
+    </div>
+    <button class="btn" style="margin-top:16px" onclick="renderDuo('deep')">💞 Open my Deep Report${isUnlocked() ? '' : ' · ' + CFG.price}</button>
+  </div>`;
+  return h;
+}
+
+function lockedHTML(A, D, na, nb) {
+  const msg = encodeURIComponent(`Hi! I want the Truly Compatible? Deep Report (${CFG.price}).`);
+  return `
+  <div class="card glow center">
+    <div class="kicker">Deep Compatibility Report</div>
+    <h2>${esc(na)} &amp; ${esc(nb)}</h2>
+    <div class="blur">${ring(D.overall, D.overall + '%')}</div>
+    <p style="margin:6px 0 4px">Behind every message is a pattern. Your report shows what your chat has been saying all along.</p>
+    <div class="big" style="font-size:38px;margin-top:10px">${CFG.price}</div>
+    <p class="mut small">One-time unlock for this chat</p>
+  </div>
+  <div class="card"><div class="kicker">Found in your chat</div>
+    ${[['⚖️', 'Who is more invested', `${esc(D.investA >= 50 ? na : nb)} or ${esc(D.investA >= 50 ? nb : na)}? The exact split, and what it means.`], ['💭', 'Situationship meter', 'Relationship energy, or a connection without a label?'], ['👻', D.ghostN ? `${D.ghostN} ghosting moment${D.ghostN > 1 ? 's' : ''}` : 'Ghosting & breadcrumbing check', D.ghostN ? 'Who went silent, for how long, and who came back.' : 'Plus breadcrumbing, love-bombing and hot-and-cold patterns.'], ['🚩', `${D.red.length} red flag${D.red.length === 1 ? '' : 's'} · 💚 ${D.green.length} green flag${D.green.length === 1 ? '' : 's'}`, 'With the exact evidence from your messages.'], ['🧠', 'Attachment styles & love languages', 'Secure, anxious or avoidant? How each of you shows love.'], ['🩹', D.fightStats.total ? `${D.fightStats.total} fight${D.fightStats.total > 1 ? 's' : ''} & how you make up` : 'Conflict & repair', 'Who apologises first, and how long it takes.'], ['📖', 'Your story in 3 chapters', 'The beginning, your peak, and where you are now.'], ['🌱', 'What will make you stronger', 'Personal advice based on your weakest areas.']].map(x => `<div class="badge"><span class="ic">${x[0]}</span><div><b>${x[1]}</b><div class="small mut">${x[2]}</div></div></div>`).join('')}
+    <div style="position:relative;margin-top:10px">
+      <div class="blur">${D.sub.slice(0, 4).map(s => `<div class="dim"><div class="hd"><span>${s.icon} ${esc(s.label)}</span><span>${s.score}</span></div>${bar(s.score)}</div>`).join('')}</div>
+      <div class="lock"><span style="font-size:30px">🔒</span><b>Unlock to see your scores</b></div>
+    </div>
+  </div>
+  ${payCard(msg)}`;
+}
+
+function upiLink() {
+  return `upi://pay?pa=${encodeURIComponent(CFG.upiId)}&pn=${encodeURIComponent(CFG.upiName)}&am=${CFG.amount}&cu=INR&tn=${encodeURIComponent('Truly Compatible Deep Report')}`;
+}
+const isPhone = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+function payCard(msg) {
+  const wa = `https://wa.me/${encodeURIComponent(CFG.whatsapp)}?text=${msg}`;
+  const help = `<details style="margin-top:14px"><summary>Have an unlock code?</summary>
+      <input class="code" id="code" placeholder="Enter code" autocomplete="off">
+      <div class="err" id="codeErr">That code didn't work. Please check and try again.</div>
+      <button class="btn sec" style="margin-top:8px" onclick="tryCode()">Unlock</button>
+    </details>`;
+  if (!CFG.upiId) return `<div class="card">
+    <a class="btn wa" href="${wa}" target="_blank" rel="noopener">💬 Pre-book on WhatsApp</a>
+    <p class="small mut center" style="margin-top:10px">Online payments are coming soon. Message us on WhatsApp to get your unlock code.</p>${help}</div>`;
+  return `<div class="card center" id="payCard">
+    <div class="kicker">Unlock your Deep Report</div>
+    ${isPhone() ? `<a class="btn" href="${upiLink()}" onclick="markPaying()">💳 Pay ${CFG.price} with UPI</a>
+      <p class="small mut" style="margin-top:8px">Opens GPay, PhonePe, Paytm or any UPI app with ${CFG.price} filled in. Come back here after paying.</p>`
+      : `<div id="qr" class="qr"></div><p class="small mut" style="margin:10px 0 12px">Scan with any UPI app to pay <b>${CFG.price}</b> to ${esc(CFG.upiName)}.</p>`}
+    <button class="btn sec" style="margin-top:12px" onclick="askPaid()">✅ I've completed the payment</button>
+    <p class="small mut" style="margin-top:12px">Payment issue? <a href="${wa}" target="_blank" rel="noopener">Message us on WhatsApp</a></p>
+    ${help}</div>`;
+}
+function drawQR() {
+  const el = document.getElementById('qr');
+  if (!el || el.childElementCount) return;
+  if (window.QRCode) new QRCode(el, { text: upiLink(), width: 200, height: 200, colorDark: '#160d26', colorLight: '#ffffff' });
+  else el.innerHTML = `<p class="small" style="color:#160d26">Pay ${CFG.price} to UPI ID <b>${esc(CFG.upiId)}</b></p>`;
+}
+let payingAt = 0;
+function markPaying() { payingAt = Date.now(); }
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && payingAt && Date.now() - payingAt > 3000 && !isUnlocked()) { payingAt = 0; askPaid(); }
+});
+function modal(html) {
+  let m = document.getElementById('modal');
+  if (!m) { m = document.createElement('div'); m.id = 'modal'; m.className = 'modal'; document.body.appendChild(m); }
+  m.innerHTML = `<div class="sheet">${html}</div>`; m.style.display = 'flex';
+}
+function closeModal() { const m = document.getElementById('modal'); if (m) m.style.display = 'none'; }
+function askPaid() {
+  modal(`<div style="font-size:40px">💳</div><h2>Completed the payment?</h2>
+    <p class="mut small" style="margin:6px 0 16px">If your ${CFG.price} UPI payment went through, tap below to open your report.</p>
+    <button class="btn" onclick="confirmPaid()">Yes, I've paid ${CFG.price}</button>
+    ${CFG.upiId && isPhone() ? `<a class="btn sec" style="margin-top:10px" href="${upiLink()}" onclick="closeModal();markPaying()">Not yet, pay now</a>` : `<button class="btn sec" style="margin-top:10px" onclick="closeModal()">Not yet</button>`}`);
+}
+function confirmPaid() {
+  const A = STATE.A, D = CK.deepDuo(A);
+  const steps = [`Reading ${nf(A.total)} messages…`, 'Scoring 10 compatibility areas…', `Checking ghosting, breadcrumbing &amp; ${D.red.length + D.green.length} flags…`, 'Finding your attachment styles…', 'Writing your story…'];
+  modal(`<div class="spin"></div><h2>Preparing your Deep Report</h2><p class="mut" id="step" style="margin-top:8px">${steps[0]}</p><div class="bar" style="margin-top:14px"><i id="prog" style="width:4%;transition:width .9s"></i></div>`);
+  let i = 0;
+  const tick = setInterval(() => {
+    i++;
+    const s = document.getElementById('step'), p = document.getElementById('prog');
+    if (i < steps.length) { if (s) s.innerHTML = steps[i]; if (p) p.style.width = (100 * (i + 1) / steps.length) + '%'; }
+    else { clearInterval(tick); try { sessionStorage.setItem('ck_unlocked', '1'); } catch (e) { window.__ckUnlocked = true; } closeModal(); renderDuo('deep'); }
+  }, 1100);
+}
+
+
+function deepHTML(A, na, nb) {
+  const D = CK.deepDuo(A);
+  if (!isUnlocked()) return lockedHTML(A, D, na, nb);
+  const [a, b] = A.people, [pa, pb] = D.profiles, fs = D.fightStats;
+  const maxM = Math.max(1, ...A.months.map(m => m.counts[0] + m.counts[1]));
+  const months = A.months.slice(-18);
+  const label = k => new Date(k + '-15').toLocaleDateString('en-IN', { month: 'short' });
+  const mood = m => (m.pos + m.neg) ? (m.pos - m.neg) / (m.pos + m.neg) : 0;
+  const inv = D.investA, moreName = inv >= 50 ? na : nb, moreP = Math.max(inv, 100 - inv);
+  const invLine = moreP <= 53 ? 'Almost perfectly equal. Neither of you is chasing; you meet in the middle.' : moreP <= 62 ? `${moreName} gives a little more. Small imbalances are normal, as long as both feel valued.` : `${moreName} is giving much more to this connection. If that's you, it may be worth asking: does the other person know how much you're carrying?`;
+  const prof = (p, cls, name) => `
+  <div class="card"><div class="kicker">Personality profile</div>
+    <h2 class="${cls}">${esc(name)}: ${esc(p.archetype)}</h2>
+    <p class="mut">${esc(p.summary)}</p>
+    <div class="chips"><span class="chip">✍️ ${esc(p.style[0])}</span><span class="chip">🧠 ${esc(p.attach.type)}</span><span class="chip">${p.love.top[1]} ${esc(p.love.top[0])}</span></div>
+    <div style="margin-top:8px">${p.dims.map(d => `<div class="dim"><div class="hd"><span>${d.icon} ${esc(d.label)}</span><span>${d.score}</span></div>${bar(d.score)}<p>${esc(d.text)}</p></div>`).join('')}</div>
+  </div>`;
+  const lf = A.firstLove, mf = A.firstMiss;
+  return `
+  <div class="card glow center">
+    <div class="kicker">Truly compatible?</div>
+    <h2><span class="ta">${esc(na)}</span> &amp; <span class="tb">${esc(nb)}</span></h2>
+    ${ring(D.overall, D.overall + '%')}
+    <h2>${esc(D.verdict[0])}</h2>
+    <p class="mut">${esc(D.verdict[1])}</p>
+    <button class="btn sec" style="margin-top:14px" onclick="shareDeep()">📸 Share our score</button>
+  </div>
+
+  <div class="card"><div class="kicker">Your story 📖</div>
+    ${D.chapters.map((c, i) => `<div class="moment"><span class="ic">${c[0]}</span><div><b>Chapter ${i + 1}: ${esc(c[1])}</b><div class="small mut" style="margin-top:2px">${esc(c[2])}</div></div></div>`).join('')}
+  </div>
+
+  <div class="card glow"><div class="kicker">Who is more invested? ⚖️</div>
+    <h3>${esc(invLine)}</h3>
+    ${split(inv, 100 - inv, na, nb)}
+    <p class="small mut" style="margin-top:8px">Measured from who reaches out, replies faster, writes more, asks more and says "I love you" more.</p></div>
+
+  <div class="card"><div class="kicker">Relationship or situationship? 💭</div>
+    <h3>${esc(D.situLabel[0])}</h3>
+    <div class="meter"><i style="left:${D.situ}%"></i></div>
+    <div class="legend small"><span>💍 Relationship</span><span>Situationship 🌫️</span></div>
+    <p class="small mut" style="margin-top:10px">${esc(D.situLabel[1])}</p></div>
+
+  <div class="card"><div class="kicker">Modern dating signals 📡</div>
+    ${D.signals.map(s => `<div class="badge"><span class="ic">${s.icon}</span><div><b>${esc(s.name)}${s.who ? ' · ' + esc(s.who) : ''}</b> <span class="lvl ${s.level}">${s.level === 'none' ? 'Clear' : s.level === 'high' ? 'Strong' : 'Detected'}</span><div class="small mut">${esc(s.text)}</div></div></div>`).join('')}
+  </div>
+
+  <div class="card"><div class="kicker">Green flags 💚</div>
+    ${D.green.length ? D.green.map(g => `<div class="badge"><span class="ic">💚</span><div><b>${esc(g[0])}</b><div class="small mut">${esc(g[1])}</div></div></div>`).join('') : '<p class="small mut">No strong green flags yet. That doesn\'t mean they aren\'t there, just that the chat doesn\'t show them.</p>'}
+  </div>
+  <div class="card"><div class="kicker">Red flags 🚩</div>
+    ${D.red.length ? D.red.map(g => `<div class="badge"><span class="ic">🚩</span><div><b>${esc(g[0])}</b><div class="small mut">${esc(g[1])}</div></div></div>`).join('') : '<p class="small mut">No red flags found. That\'s rare, and worth protecting.</p>'}
+  </div>
+
+  <div class="card"><div class="kicker">Compatibility in 10 areas</div>
+    ${D.sub.map(s => `<div class="dim"><div class="hd"><span>${s.icon} ${esc(s.label)}</span><span>${s.score}</span></div>${bar(s.score)}<p>${esc(s.text)}</p></div>`).join('')}
+  </div>
+
+  <div class="card"><div class="kicker">Attachment styles 🧠</div>
+    ${[[pa, 'ta', na], [pb, 'tb', nb]].map(([p, c, n]) => `<div class="badge"><span class="ic">${p.attach.type === 'Secure' ? '🫶' : p.attach.type === 'Anxious-leaning' ? '🥺' : p.attach.type === 'Avoidant-leaning' ? '🧊' : '🎢'}</span><div><b class="${c}">${esc(n)}: ${esc(p.attach.type)}</b><div class="small mut">${esc(p.attach.desc)}</div></div></div>`).join('')}
+    <p class="small mut" style="margin-top:8px">${pa.attach.type === pb.attach.type ? 'You share the same style, so you instinctively understand each other\'s needs.' : 'Different styles: one of you may need more reassurance, the other more space. Naming it out loud helps both.'} <i>Based on texting patterns only, not a diagnosis.</i></p>
+  </div>
+
+  <div class="card"><div class="kicker">Love languages 💌</div>
+    ${[[pa, 'ta', na], [pb, 'tb', nb]].map(([p, c, n]) => `<div class="badge"><span class="ic">${p.love.top[1]}</span><div><b class="${c}">${esc(n)}: ${esc(p.love.top[0])}</b><div class="small mut">${esc(p.love.top[3])}${p.love.top[0] !== 'Still a mystery' ? ' Second: ' + esc(p.love.second[0]).toLowerCase() + '.' : ''}</div></div></div>`).join('')}
+    <p class="small mut" style="margin-top:8px">People often give love the way they want to receive it. ${pa.love.top[0] === pb.love.top[0] ? 'You speak the same love language.' : `${esc(na)} may feel most loved through ${esc(pa.love.top[0].toLowerCase())}; ${esc(nb)} through ${esc(pb.love.top[0].toLowerCase())}.`}</p>
+  </div>
+
+  <div class="card"><div class="kicker">Fights &amp; making up 🩹</div>
+    ${fs.total ? `<div class="grid2">
+      <div class="stat"><b>${fs.total}</b><span>fights detected</span></div>
+      <div class="stat"><b>${fs.repaired}</b><span>ended with someone reaching out</span></div>
+      <div class="stat"><b>${fs.sorryBy ? esc(fs.sorryBy) : 'Both'}</b><span>usually says sorry first (${esc(na)} ${fs.repairs[0]}, ${esc(nb)} ${fs.repairs[1]})</span></div>
+      <div class="stat"><b>${fs.avgRepair ? CK.fmtDur(fs.avgRepair) : '—'}</b><span>average time to make up</span></div>
+    </div><p class="small mut" style="margin-top:10px">${fs.sorryBy ? `${esc(fs.sorryBy)} usually swallows their pride first. That's not weakness; it's choosing the relationship over the argument.` : 'You both reach out after fights. That is what healthy repair looks like.'}</p>` : '<p class="mut">No real fights detected in your chat. Either you are genuinely at peace, or the hard conversations happen in person.</p>'}
+  </div>
+
+  ${prof(pa, 'ta', na)}
+  ${prof(pb, 'tb', nb)}
+
+  <div class="card"><div class="kicker">What already works 🌟</div>
+    ${D.strengths.map(s => `<div class="badge"><span class="ic">${s.icon}</span><div><b>${esc(s.label)} · ${s.score}</b><div class="small mut">${esc(s.text)}</div></div></div>`).join('')}
+  </div>
+  <div class="card"><div class="kicker">What will make you stronger 🌱</div>
+    ${D.growth.map(s => `<div class="badge"><span class="ic">${s.icon}</span><div><b>${esc(s.label)} · ${s.score}</b><div class="small mut">${esc(s.text)}</div><div class="small" style="margin-top:4px">💡 ${esc(s.tip)}</div></div></div>`).join('')}
+  </div>
+
+  <div class="card"><div class="kicker">Your timeline 📈</div>
+    <h3>Messages per month</h3>
+    <div class="months">${months.map(m => `<div class="m"><i class="cb" style="height:${100 * m.counts[1] / maxM}%"></i><i class="ca" style="height:${100 * m.counts[0] / maxM}%"></i><span class="mood" style="bottom:${50 + 45 * mood(m)}%"></span></div>`).join('')}</div>
+    <div class="mlab">${months.map(m => `<span>${label(m.k)}</span>`).join('')}</div>
+    <p class="small mut" style="margin-top:10px"><span class="ta">■</span> ${esc(na)} &nbsp; <span class="tb">■</span> ${esc(nb)} &nbsp; <span style="color:var(--c)">●</span> mood (higher = happier words)</p>
+  </div>
+
+  <div class="card"><div class="kicker">Moments that mattered ✨</div>
+    <div class="moment"><span class="ic">👋</span><div><b>Where it all began</b><div class="small mut">${esc(first(A.names[A.first.s]))} · ${dfmt(A.first.t)}</div><div class="quote">"${esc(A.first.text.slice(0, 120))}"</div></div></div>
+    ${lf ? `<div class="moment"><span class="ic">❤️</span><div><b>${esc(first(A.names[lf.s]))} said "I love you" first</b><div class="small mut">${dfmt(lf.t)}</div><div class="quote">"${esc(lf.text.slice(0, 120))}"</div></div></div>` : ''}
+    ${mf ? `<div class="moment"><span class="ic">🥺</span><div><b>${esc(first(A.names[mf.s]))} said "I miss you" first</b><div class="small mut">${dfmt(mf.t)}</div><div class="quote">"${esc(mf.text.slice(0, 120))}"</div></div></div>` : ''}
+    <div class="moment"><span class="ic">🔥</span><div><b>The day you couldn't stop talking</b><div class="small mut">${dfmt(A.busiestDay.day + 'T12:00:00')} · ${nf(A.busiestDay.n)} messages</div></div></div>
+    <div class="moment"><span class="ic">📆</span><div><b>${A.streak.n} days in a row</b><div class="small mut">Your longest streak, ending ${dfmt(A.streak.end + 'T12:00:00')}</div></div></div>
+    <div class="moment"><span class="ic">🤐</span><div><b>The longest silence</b><div class="small mut">${CK.fmtDur(A.maxGap.ms)}, from ${dfmt(A.maxGap.from)} to ${dfmt(A.maxGap.to)}</div></div></div>
+  </div>
+  <p class="small mut center">This report reads patterns in how you text. It can't see tone of voice, life outside the phone, or what's in your hearts, so use it to start a conversation, not to end one.</p>`;
+}
+
+/* ---------- Group ---------- */
+function renderGroup() {
+  const { A } = STATE, G = CK.groupFun(A), P = A.people;
+  const max = P[0].msgs;
+  let h = `
+  <div class="card glow center">
+    <div class="kicker">Group Chat Awards</div>
+    <div style="font-size:44px">🏆</div>
+    <h2 style="font-size:26px">${esc(G.vibe[0])}</h2>
+    <p class="mut">${esc(G.vibe[1])}</p>
+    <div class="grid2" style="margin-top:14px">
+      <div class="stat"><b>${nf(A.total)}</b><span>messages</span></div>
+      <div class="stat"><b>${P.length}</b><span>members talking</span></div>
+      <div class="stat"><b>${CK.hourLabel(A.busiestHour)}</b><span>peak chaos hour</span></div>
+      <div class="stat"><b>${nf(A.busiestDay.n)}</b><span>messages on the busiest day</span></div>
+    </div>
+  </div>
+  <div class="card"><div class="kicker">Leaderboard 📊</div>
+    ${P.slice(0, 15).map(p => `<div class="lb"><span class="nm">${esc(p.name)}</span>${bar(100 * p.msgs / max)}<span class="n">${nf(p.msgs)}</span></div>`).join('')}
+    ${P.length > 15 ? `<p class="small mut">+ ${P.length - 15} more</p>` : ''}
+  </div>
+  <div class="kicker" style="margin-top:20px">The awards 🏅</div>
+  <div class="grid2" style="margin-top:8px">${G.awards.map(x => `<div class="award reveal"><div class="ic">${x.icon}</div><b>${esc(x.name)}</b><div class="who">${esc(first(x.who))}</div><p>${esc(x.line)}</p></div>`).join('')}</div>
+  <div class="card"><div class="kicker">Everyone's role 🎭</div>
+    ${G.roles.slice(0, 20).map(r => `<div class="badge"><span class="ic">${r.role === 'The Supporting Cast' ? '🎬' : '⭐'}</span><div><b>${esc(r.name)}</b><div class="small mut">${esc(r.role)} · ${pct(r.share)} of messages</div></div></div>`).join('')}
+  </div>
+  ${G.bestDuos.length ? `<div class="card"><div class="kicker">Best duos 👯</div><p class="small mut">Who replies to whom the most</p>
+    ${G.bestDuos.map((d, i) => `<div class="badge"><span class="ic">${['🥇', '🥈', '🥉'][i]}</span><div><b>${esc(first(d.a))} &amp; ${esc(first(d.b))}</b><div class="small mut">${nf(d.n)} quick back-and-forths</div></div></div>`).join('')}</div>` : ''}
+  <div class="card center"><div class="kicker">Share it</div>
+    <p class="mut small" style="margin-bottom:12px">Post the awards in the group and watch the chaos.</p>
+    <button class="btn" onclick="shareGroup()">📸 Get the awards card</button></div>
+  <button class="btn sec" style="margin-top:10px" onclick="goHome()">↩︎ Analyse another chat</button>`;
+  $('#result').innerHTML = h;
+  STATE.G = G;
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Share cards ---------- */
+function makeCard(kicker, title, lines, big) {
+  const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#2b1350'); g.addColorStop(.55, '#160d26'); g.addColorStop(1, '#3a1036');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const r = x.createRadialGradient(W * .85, 120, 10, W * .85, 120, 700); r.addColorStop(0, 'rgba(255,79,139,.45)'); r.addColorStop(1, 'rgba(255,79,139,0)'); x.fillStyle = r; x.fillRect(0, 0, W, H);
+  const F = 'system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+  x.textAlign = 'center'; x.fillStyle = '#ffb547'; x.font = `800 40px ${F}`; x.fillText(kicker.toUpperCase(), W / 2, 210);
+  x.fillStyle = '#fff'; x.font = `900 84px ${F}`;
+  const wrap = (t, y, size, lh, max) => { x.font = `900 ${size}px ${F}`; const ws = t.split(' '); let line = '', yy = y; for (const w of ws) { const test = line ? line + ' ' + w : w; if (x.measureText(test).width > max && line) { x.fillText(line, W / 2, yy); line = w; yy += lh; } else line = test; } x.fillText(line, W / 2, yy); return yy; };
+  let y = wrap(title, 330, 84, 96, 920);
+  if (big) { const gg = x.createLinearGradient(200, 0, 880, 0); gg.addColorStop(0, '#ff4f8b'); gg.addColorStop(1, '#ffb547'); x.fillStyle = gg; x.font = `900 260px ${F}`; x.fillText(big, W / 2, y + 300); y += 340; }
+  y += 90;
+  for (const [ic, t1, t2] of lines) {
+    if (y + 190 > H - 260) break;
+    x.fillStyle = 'rgba(255,255,255,.07)'; roundRect(x, 90, y, 900, 190, 40); x.fill();
+    x.textAlign = 'left'; x.font = `80px ${F}`; x.fillStyle = '#fff'; x.fillText(ic, 130, y + 125);
+    x.font = `800 50px ${F}`; x.fillText(fit(x, t1, 700), 250, y + 88);
+    x.font = `500 38px ${F}`; x.fillStyle = '#bfb0dd'; x.fillText(fit(x, t2, 700), 250, y + 145);
+    x.textAlign = 'center'; y += 220;
+  }
+  x.fillStyle = '#fff'; x.font = `800 46px ${F}`; x.fillText('💞 Truly Compatible?', W / 2, H - 170);
+  x.fillStyle = '#bfb0dd'; x.font = `500 38px ${F}`; x.fillText('Test yours → ' + CFG.siteLink, W / 2, H - 110);
+  return c;
+}
+function roundRect(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
+function fit(x, t, max) { t = String(t); if (x.measureText(t).width <= max) return t; while (t.length > 1 && x.measureText(t + '…').width > max) t = t.slice(0, -1); return t + '…'; }
+async function deliver(canvas, name) {
+  const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+  const file = new File([blob], name, { type: 'image/png' });
+  try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Truly Compatible?' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function shareFun() {
+  const { A } = STATE, [a, b] = A.people, F = CK.funDuo(A), na = first(a.name), nb = first(b.name);
+  const lead = F.interest[0] >= F.interest[1] ? [na, F.interest[0]] : [nb, F.interest[1]];
+  deliver(makeCard('Our Chat Wrapped', `${na} & ${nb}`, [
+    ['💬', nf(A.total) + ' messages', 'in ' + nf(A.span) + ' days'],
+    ['🔥', (a.starts >= b.starts ? na : nb) + ' texts first', pct(Math.max(a.starts, b.starts) / Math.max(1, a.starts + b.starts)) + ' of conversations'],
+    ['⚡', ((a.medReply || 0) <= (b.medReply || 0) ? na : nb) + ' replies faster', 'usually in ' + CK.fmtDur(Math.min(a.medReply ?? Infinity, b.medReply ?? Infinity))],
+    ['💘', lead[0] + ' likes more', 'interest meter: ' + lead[1] + '%'],
+    ['📆', A.streak.n + '-day streak', 'longest run of daily chats']
+  ]), 'chat-wrapped.png');
+}
+function shareDeep() {
+  const { A } = STATE, D = CK.deepDuo(A), [pa, pb] = D.profiles;
+  deliver(makeCard('Our compatibility', `${first(pa.name)} & ${first(pb.name)}`, [
+    ['💞', D.verdict[0], 'Truly Compatible? score'],
+    ['🎭', first(pa.name) + ': ' + pa.archetype, pa.style[0]],
+    ['🎭', first(pb.name) + ': ' + pb.archetype, pb.style[0]],
+    [D.strengths[0].icon, 'Best at: ' + D.strengths[0].label, D.strengths[0].score + '/100']
+  ], D.overall + '%'), 'compatibility.png');
+}
+function shareGroup() {
+  const { A, G } = STATE;
+  deliver(makeCard('Group Chat Awards', G.vibe[0], G.awards.slice(0, 6).map(x => [x.icon, x.name, first(x.who)]), null), 'group-awards.png');
+}
+</script>
+</body>
+</html>
